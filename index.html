@@ -68,6 +68,9 @@ body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e8eaf0;f
 .sh-copy.ok{background:#4ade9a;color:#0a0e1a;border-color:#4ade9a}
 .sh-opts{display:flex;gap:14px;margin-bottom:12px;font-size:12px;color:#9ca3af}
 .sh-opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.bnf-note{font-size:12px;color:#9ca3af;margin-bottom:12px;line-height:1.5}
+.bnf-note.sample{color:#fde68a;background:rgba(251,191,36,.08);border:1px dashed rgba(251,191,36,.35);border-radius:8px;padding:8px 12px}
+.bnf-note.err{color:#fca5a5}
 .lock-banner{background:rgba(74,222,154,.08);border:1px solid rgba(74,222,154,.2);border-radius:10px;padding:8px 14px;margin-bottom:16px;font-size:12px;color:#4ade9a;display:none}
 #p-table.hide-budget th:nth-child(14),#p-table.hide-budget td:nth-child(14),
 #p-table.hide-budget th:nth-child(15),#p-table.hide-budget td:nth-child(15){display:none}
@@ -351,6 +354,16 @@ body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e8eaf0;f
             <tbody id="bn-tbody"></tbody>
           </table></div>
         </div>
+        <div class="card" style="margin-top:14px"><h3>Hiring funnel &amp; hiring-manager response</h3>
+          <div class="bnf-note" id="bnf-note"></div>
+          <div class="twrap"><table class="tbl" id="bnf-table">
+            <thead><tr>
+              <th>Role</th><th>Slack channel</th><th>Sourced</th><th>Screened</th><th>Interviewed</th>
+              <th>HM avg reply (days)</th><th>Slowest reply (days)</th><th>Waiting on HM</th><th>In sheet</th>
+            </tr></thead>
+            <tbody id="bnf-tbody"></tbody>
+          </table></div>
+        </div>
       </div>
 
     </div>
@@ -371,6 +384,9 @@ body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e8eaf0;f
 Chart.defaults.color='#6b7280';
 Chart.defaults.borderColor='rgba(255,255,255,0.05)';
 
+/* Bottleneck funnel / HM-response data comes from a SEPARATE Apps Script web app.
+   Paste its /exec URL here after deploying. Left blank = sample rows are shown, clearly labelled. */
+const BN_API='';
 const API='https://script.google.com/macros/s/AKfycbzF2uHDmIjAuAk1TIlw90y5qfvvIpDLYZ4uWwTwMhbHChGzuw2ymhexTlrUMNR2YoVg/exec';
 /* Slack escalation — Arjun's Slack member ID (Slack profile → ⋮ → Copy member ID, looks like U0123ABCDEF) */
 const SLACK_USER_ID='U2XCN1WMD';
@@ -559,6 +575,7 @@ async function loadData(){
     hide('g-loading');show('g-pages');
     document.getElementById('tb-time').textContent='Live · '+new Date().toLocaleTimeString();
     renderAll();
+    loadBnFunnel();
   }catch(e){
     hide('g-loading');show('g-error');
     document.getElementById('g-error').innerHTML=`<div class="err-box">❌ ${e.message}</div>`;
@@ -888,6 +905,44 @@ function initColResize(tableId){
     });
   });
 }
+/* ══ BOTTLENECK FUNNEL + HM RESPONSE (separate API: BN_API) ══ */
+const BN_SAMPLE=[
+  {role:'Sample role A',channel:'ta_sample_a',sourced:42,screened:18,interviewed:6,hm_avg_days:1.5,hm_max_days:3,pending:1},
+  {role:'Sample role B',channel:'ta_sample_b',sourced:30,screened:11,interviewed:4,hm_avg_days:4.2,hm_max_days:9,pending:3},
+  {role:'Sample role C',channel:'ta_sample_c',sourced:55,screened:20,interviewed:9,hm_avg_days:2.4,hm_max_days:5,pending:0}
+];
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function renderBnFunnel(rows,note,cls){
+  const n=document.getElementById('bnf-note');
+  n.className='bnf-note'+(cls?' '+cls:'');
+  n.textContent=note;
+  const known=new Set(RAW.map(r=>r.pos.toLowerCase()));
+  const num=v=>(v===null||v===undefined||v==='')?'—':v;
+  const dcls=v=>v===null||v===undefined||v===''?'':(v>3?'dr':v>1.5?'da':'dg');
+  document.getElementById('bnf-tbody').innerHTML=rows.length?rows.map(r=>{
+    const a=r.hm_avg_days,m=r.hm_max_days;
+    const inSheet=cls==='sample'?'—':(known.has(String(r.role||'').toLowerCase())?'Yes':'Not matched');
+    return '<tr><td class="tdp" title="'+esc(r.role)+'">'+esc(r.role)+'</td><td>'+esc(r.channel||'—')+'</td>'
+      +'<td>'+num(r.sourced)+'</td><td>'+num(r.screened)+'</td><td>'+num(r.interviewed)+'</td>'
+      +'<td>'+(dcls(a)?'<span class="dc '+dcls(a)+'">'+a+'</span>':'—')+'</td>'
+      +'<td>'+(dcls(m)?'<span class="dc '+dcls(m)+'">'+m+'</span>':'—')+'</td>'
+      +'<td>'+num(r.pending)+'</td><td>'+inSheet+'</td></tr>';
+  }).join(''):'<tr><td colspan="9" style="text-align:center;color:#4b5563;padding:24px">No roles returned.</td></tr>';
+}
+async function loadBnFunnel(){
+  if(LOCKED) return;
+  if(!BN_API){renderBnFunnel(BN_SAMPLE,'SAMPLE DATA — not connected yet. Deploy the bottleneck Apps Script and paste its URL into BN_API in index.html. Colours: green ≤ 1.5 days, amber ≤ 3, red > 3 (average hiring-manager reply).','sample');return;}
+  if(!KEY){renderBnFunnel([],'Open the dashboard with your admin key (?key=…) to load Slack and Teamtailor data.','');return;}
+  try{
+    const res=await fetch(BN_API+'?key='+encodeURIComponent(KEY));
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const json=await res.json();
+    if(json&&json.error) throw new Error(json.error);
+    if(!Array.isArray(json)) throw new Error('Unexpected response');
+    renderBnFunnel(json,'Live from Teamtailor (stage counts) and Slack (time from a TA post to the first hiring-manager reply, last 90 days).','');
+  }catch(e){renderBnFunnel([],'Could not load funnel data: '+e.message,'err');}
+}
+
 /* ══ LOCK MODE ══ */
 function applyLockMode(){
   if(HIDE_BUDGET) document.getElementById('p-table').classList.add('hide-budget');
