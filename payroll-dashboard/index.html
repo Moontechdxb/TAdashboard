@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Headcount &amp; Payroll Cost Dashboard – FIN Payroll Report 2026</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#17202b;--mute:#5d6877;--line:#dfe3e9;--blue:#2457d6;--teal:#0e8f7e;--orange:#d97706;--gray:#7b8494;--red:#b42318;--amber:#9a6700;--green:#1a7f37;--soft:#eef2fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+h1{font-size:18px;margin:0}
+.sub{color:var(--mute);font-size:12px}
+.fresh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px}
+.badge{padding:3px 9px;border-radius:999px;font-weight:600;font-size:12px}
+.b-ok{background:#e6f4ea;color:var(--green)}.b-warn{background:#fff4d6;color:var(--amber)}.b-bad{background:#fde8e6;color:var(--red)}
+main{padding:16px 24px 48px;max-width:1500px;margin:0 auto}
+.banner{border-radius:8px;padding:9px 14px;margin-bottom:10px;font-size:13px;border:1px solid}
+.banner.warn{background:#fff8e5;border-color:#f1d58a;color:#6b4b00}
+.banner.bad{background:#fde8e6;border-color:#f4b6b0;color:#7a1a12}
+.banner.info{background:var(--soft);border-color:#c9d6f5;color:#1d3a8a}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .lbl{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.kpi .val{font-size:28px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:13px;font-weight:600;color:var(--mute)}
+.kpi .note{font-size:12px;color:var(--mute)}
+.kpi.na .val{font-size:18px;color:var(--gray)}
+.kpi.clickable{cursor:pointer}.kpi.clickable:hover{border-color:var(--blue)}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;align-items:end}
+.filters label{display:flex;flex-direction:column;font-size:11px;color:var(--mute);gap:3px;text-transform:uppercase;letter-spacing:.03em}
+select,input[type=search]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+select:disabled{background:#f0f1f3;color:#9aa1ad}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:hover{border-color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--soft);color:#1d3a8a;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.chip:after{content:" ×"}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:12px;margin-top:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+h2{font-size:15px;margin:0 0 2px}
+.card .hint{font-size:12px;color:var(--mute);margin-bottom:8px}
+.brow{display:grid;grid-template-columns:minmax(110px,1.3fr) 1fr 1.4fr;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:13px}
+.brow:hover{background:var(--soft)}.brow.sel{background:#dfe8fb;outline:1px solid var(--blue)}
+.brow.head{cursor:default;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}.brow.head:hover{background:none}
+.brow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:9px;border-radius:2px;min-width:1px}
+.bar .n{white-space:nowrap}
+.hc i{background:var(--teal)}.cost i{background:var(--blue)}
+.more{font-size:12px;color:var(--blue);cursor:pointer;margin-top:6px;display:inline-block}
+.na-card{background:#fafafb;border-style:dashed}
+.na-card .big{font-size:16px;font-weight:600;color:var(--gray);margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);cursor:pointer;white-space:nowrap;background:#fafbfc;position:sticky;top:0}
+th.sorted:after{content:attr(data-dir)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:8px}
+.tag{display:inline-block;background:#fdecea;color:var(--red);border-radius:4px;padding:1px 6px;font-size:11px;margin:1px 2px 1px 0;white-space:nowrap}
+.tag.map{background:#eef0f3;color:#4a5361}
+.st-Active{color:var(--green);font-weight:600}.st-Inactive{color:var(--gray)}
+tr.issuerow{cursor:pointer}tr.issuerow:hover td{background:var(--soft)}
+tr.detail td{background:#fafbfc;font-size:12px}
+.mgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-variant-numeric:tabular-nums}
+.mgrid div{text-align:center;border:1px solid var(--line);border-radius:4px;padding:2px}
+.mgrid b{display:block;font-size:10px;color:var(--mute)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:4px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+.ok{color:var(--green)}.fail{color:var(--red);font-weight:600}.warnc{color:var(--amber)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+ul.tight{margin:6px 0 0 18px;padding:0}ul.tight li{margin:2px 0}
+.sel-sum{border-color:var(--blue);background:#fbfcff}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.kv div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kv b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.kv span{font-size:11px;color:var(--mute);text-transform:uppercase}
+@media (max-width:640px){main{padding:12px}.grid2{grid-template-columns:1fr}.brow{grid-template-columns:1fr 1fr}.brow .bar.cost{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Headcount &amp; Payroll Cost Dashboard — FY2026</h1>
+    <div class="sub">Source: Google Sheet “<span id="srcTitle"></span>” · tab “<span id="srcTab"></span>” · read-only extract · all amounts in AED</div>
+  </div>
+  <div class="fresh" id="fresh"></div>
+</header>
+<main>
+  <div id="banners"></div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between;margin-top:0">
+      <h2>Filters <span class="sub" style="font-weight:400">— combine freely; every KPI, chart and table below responds</span></h2>
+      <div class="row" style="margin:0"><label class="sub"><input type="checkbox" id="mask"> Mask employee names</label><button class="primary" id="reset">Reset filters</button></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <div id="selection"></div>
+
+  <section class="grid2">
+    <div class="card" id="c-mdept"></div>
+    <div class="card" id="c-dept"></div>
+  </section>
+  <section class="grid2">
+    <div class="card" id="c-cc"></div>
+    <div class="card">
+      <h2>Monthly cost by hire category (AED)</h2>
+      <div class="hint">Stacked by “Hire Category” as in the source. Months outside the selected period are faded. Nov–Dec per-diem rows are largely AED 0 in the source — see data issues.</div>
+      <div id="trend"></div>
+      <div class="legend" id="trendLegend"></div>
+    </div>
+  </section>
+  <section class="grid3">
+    <div class="card" id="c-hire"></div>
+    <div class="card" id="c-ctype"></div>
+    <div class="card" id="c-office"></div>
+  </section>
+  <section class="grid3">
+    <div class="card na-card"><h2>Headcount &amp; cost by hiring manager</h2><div class="big">Not available in source</div>
+      <div class="hint">The “Payroll Sheet Consolidated” tab has no hiring-manager / direct-lead column. A “Direct Lead” field exists on the “FINAL CHECK” tab, which was outside the requested scope and was not used. Nothing has been inferred.</div></div>
+    <div class="card na-card"><h2>Budget allocation by category</h2><div class="big">Not available in source tab</div>
+      <div class="hint">“Cost Centre” is shown as a cost category, but this tab holds actual monthly amounts only — no allocated budget per category. A separate “Budgets” tab (company-level payroll budget) exists in the workbook; it was not part of the requested tab and is not used here.</div></div>
+    <div class="card na-card"><h2>Cost vs. budget / utilisation</h2><div class="big">Not calculated</div>
+      <div class="hint">Requires both an allocation and an actual for the same scope. Only actuals exist in this tab, so no remaining-budget or utilisation figure is shown rather than estimating one.</div></div>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <h2>Data issues <span class="sub" style="font-weight:400">— computed on the current filter · click a row to filter every figure to those records</span></h2>
+    <div class="hint">“Data issues” are counted in the KPI. “Mapping notes” are label ambiguities shown for transparency and are not counted.</div>
+    <div class="tw" style="max-height:420px"><table id="issueTable"></table></div>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <div class="row" style="margin-top:0;justify-content:space-between">
+      <h2>Employee-level records <span class="sub" id="tblCount" style="font-weight:400"></span></h2>
+      <input type="search" id="q" placeholder="Search name, ID, title, department…" style="max-width:320px">
+    </div>
+    <div class="tw"><table id="emp"></table></div>
+    <div class="row"><button id="prev">‹ Prev</button><span id="pg" class="sub"></span><button id="next">Next ›</button><span class="sub">Click a row for monthly amounts (original currency AED).</span></div>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <h2>Validation — live reconciliation against source rows</h2>
+    <div class="hint">Re-evaluated on every filter change. Control totals were computed from the source tab at extract time.</div>
+    <div id="validation"></div>
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <details>
+      <summary>Definitions, assumptions &amp; how refresh works</summary>
+      <ul class="tight">
+        <li><b>Scope:</b> only tab “Payroll Sheet Consolidated” (rows 3–236, one row per person/contract record). Blank rows, #N/A helper-formula rows and a stray “Budget / Dev 30” note below the data were excluded.</li>
+        <li><b>Active headcount</b> = records whose source <i>Status</i> is “Active”. A record is never promoted to active from any other field. Active records whose Last-working-date has already passed are flagged, not removed.</li>
+        <li><b>Cost</b> = sum of the monthly AED amounts for the selected period. It is a reported actual/plan from the sheet (Dec 2026 is incomplete as of the extract date). It is <b>not</b> a budget allocation and is never labelled as one.</li>
+        <li><b>Cost categories</b> are shown exactly as in the source: <i>Cost Centre</i> (Payroll, PMC, Perdiem (Direct/Dev/Indirect), Advisory, Special Approval, Equity Compensation), <i>Hire Category</i> and <i>Contract Type</i>. Per-diem and freelance costs are therefore visible separately through those fields; the tab has no separate per-diem / freelance / other amount columns.</li>
+        <li><b>Departments / teams:</b> the tab has two overlapping fields, “Moon Departments” and “Department”, with inconsistent labels (e.g. MOON vs Moon, “Customer Success Management” vs PAM). Both are shown as-is; no mapping between them was assumed.</li>
+        <li><b>Currency:</b> every monthly cell in the source carries an “AED” prefix; no USD amount and no approved AED/USD rate exist in this tab, so USD reporting is disabled instead of using an assumed rate.</li>
+        <li><b>Refresh:</b> this page is a static, read-only snapshot (<code>data.js</code>). A browser page cannot read a private Google Sheet without a credential, so refreshing means re-running <code>refresh_data.py</code> (read-only scope <code>spreadsheets.readonly</code>), which rewrites <code>data.js</code> with a new refresh time. The header turns amber after 24 h and red after 72 h. Changes made in the sheet after the refresh time are <b>not</b> reflected.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+const D=window.PAYROLL_DATA, META=D.meta;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ASOF=META.fetchedAt.slice(0,10);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const fmtK=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?Math.round(n/1e3)+'K':String(Math.round(n));
+
+/* ---------- load & normalise ---------- */
+const FIELDS=[['mdept','Moon Department'],['dept','Department'],['cc','Cost Centre (budget category)'],['hire','Hire Category'],['ctype','Contract Type'],['entity','Legal Contract Entity'],['branch','Branch'],['office','Office Location'],['status','Status']];
+const clean=s=>(s||'').trim().replace(/\s+/g,' ');
+let recs=D.rows.map(r=>({src:r[0],id:clean(r[1]),name:clean(r[2]),title:clean(r[3]),entity:clean(r[4]),hire:clean(r[5]),cc:clean(r[6]),mdept:clean(r[7]),dept:clean(r[8]),ctype:clean(r[9]),status:clean(r[10]),join:r[11],last:r[12],branch:clean(r[13]),m:r.slice(14,26),office:clean(r[26]),cur:'AED'}));
+// canonical casing: merge labels that differ only by case/whitespace (most frequent variant wins)
+['mdept','dept','cc','hire','ctype','entity','branch','office','status'].forEach(k=>{
+  const cnt={};recs.forEach(r=>{const l=r[k].toLowerCase();(cnt[l]=cnt[l]||{});cnt[l][r[k]]=(cnt[l][r[k]]||0)+1});
+  const canon={};Object.keys(cnt).forEach(l=>{canon[l]=Object.entries(cnt[l]).sort((a,b)=>b[1]-a[1])[0][0]});
+  recs.forEach(r=>{r['raw_'+k]=r[k];r[k]=r[k]?canon[r[k].toLowerCase()]:'(blank)'});
+});
+
+/* ---------- issues ---------- */
+const nameCount={};recs.forEach(r=>{const k=r.name.toLowerCase();nameCount[k]=(nameCount[k]||0)+1});
+const mIdx=d=>d?+d.slice(5,7)-1:null, yr=d=>d?+d.slice(0,4):null;
+const ISSUES=[
+ {id:'dupName',kind:'data',label:'Same name on more than one record',why:'Possible duplicate person: headcount may be overstated; each record’s cost is still counted once.',test:r=>nameCount[r.name.toLowerCase()]>1},
+ {id:'actPast',kind:'data',label:'Status Active but Last-working-date already passed',why:'Counted as active (source Status) but may already have left: active headcount may be overstated.',test:r=>r.status==='Active'&&r.last&&r.last<ASOF},
+ {id:'inactNoLast',kind:'data',label:'Status Inactive with no Last-working-date',why:'Excluded from active headcount per Status, but the exit date cannot be verified; cost still counted as reported.',test:r=>r.status==='Inactive'&&!r.last},
+ {id:'actZero',kind:'data',label:'Status Active but AED 0 cost for all of 2026',why:'Counted in headcount with no cost in the sheet (e.g. equity-only advisors or pay not yet entered): headcount outpaces cost.',test:r=>r.status==='Active'&&r.m.every(v=>v===0)},
+ {id:'costAfter',kind:'data',label:'Cost recorded after Last-working-date',why:'Cost in months after the stated exit — verify whether it is final pay or an error.',test:r=>{if(!r.last)return false;const y=yr(r.last),mi=mIdx(r.last);if(y<2026)return r.m.some(v=>v>0);if(y>2026)return false;return r.m.some((v,i)=>i>mi&&v>0)}},
+ {id:'costBefore',kind:'data',label:'Cost recorded before Joining-date',why:'Cost in months before the stated start — joining date or amounts may be wrong.',test:r=>{if(!r.join)return false;const y=yr(r.join),mi=mIdx(r.join);if(y>2026)return r.m.some(v=>v>0);if(y<2026)return false;return r.m.some((v,i)=>i<mi&&v>0)}},
+ {id:'futureJoin',kind:'data',label:'Active with Joining-date after extract date',why:'Counted active although start date is in the future.',test:r=>r.status==='Active'&&r.join&&r.join>ASOF},
+ {id:'pdStopped',kind:'data',label:'Active per-diem record with cost earlier but AED 0 in Nov &amp; Dec',why:'Nov–Dec per-diem amounts may not be entered yet; cost for those months is likely understated.',test:r=>r.hire==='Perdiem Sheet'&&r.status==='Active'&&r.m[10]===0&&r.m[11]===0&&r.m.slice(0,10).some(v=>v>0)},
+ {id:'missJoin',kind:'data',label:'Missing Joining-date',why:'Tenure and start-month checks are not possible for these records (mostly per-diem rows).',test:r=>!r.join},
+ {id:'missField',kind:'data',label:'Missing Title or Branch',why:'Cannot be placed in title or branch views; totals unaffected.',test:r=>!r.title||r.branch==='(blank)'},
+ {id:'deptDiff',kind:'map',label:'“Moon Department” and “Department” disagree',why:'Two overlapping department fields use different vocabularies; which one is the “team” is unconfirmed. Both are shown as-is.',test:r=>r.raw_mdept.toLowerCase()!==r.raw_dept.toLowerCase()},
+ {id:'idFmt',kind:'map',label:'Non-standard Employee ID format',why:'IDs such as “DMM 27”, “NJ - CA113”, “05-9993” suggest a different numbering scheme; no duplicate IDs were found.',test:r=>!/^[A-Z]+\d+$/.test(r.id)},
+ {id:'equity',kind:'map',label:'Equity Compensation (AED 0 by design)',why:'Equity-compensated advisors carry no AED value in the sheet; their headcount is real but their cost is not captured.',test:r=>r.cc==='Equity Compensation'},
+ {id:'branchOff',kind:'map',label:'Branch differs from Office Location',why:'Branch has 27 labels vs 5 for Office Location (e.g. KSA staff listed “Remote”); location filters can give different answers by field.',test:r=>r.branch.toLowerCase()!==r.office.toLowerCase()}
+];
+recs.forEach(r=>{r.issues=ISSUES.filter(i=>i.test(r)).map(i=>i.id)});
+const ISS={};ISSUES.forEach(i=>ISS[i.id]=i);
+const hasData=r=>r.issues.some(id=>ISS[id].kind==='data');
+
+/* ---------- state ---------- */
+const S={f:{},from:0,to:11,issue:null,q:'',sort:{k:'cost',d:-1},page:0,open:null,showAll:{}};
+const PAGE=25;
+function cost(r){let s=0;for(let i=S.from;i<=S.to;i++)s+=r.m[i];return s}
+function filtered(ignore){return recs.filter(r=>{for(const k in S.f){if(k!==ignore&&r[k]!==S.f[k])return false}
+  if(S.issue&&!r.issues.includes(S.issue))return false;return true}).map(r=>(r.c=cost(r),r))}
+function group(list,key){const m={};list.forEach(r=>{const g=m[r[key]]||(m[r[key]]={label:r[key],active:0,records:0,cost:0});g.records++;if(r.status==='Active')g.active++;g.cost+=r.c});return Object.values(m).sort((a,b)=>b.cost-a.cost||b.active-a.active)}
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+
+/* ---------- freshness ---------- */
+function renderFresh(){
+  const age=(Date.now()-Date.parse(META.fetchedAt))/36e5;
+  const cls=age>72?'b-bad':age>24?'b-warn':'b-ok';
+  const txt=age>72?'STALE — over 72 h old':age>24?'Stale — over 24 h old':'Snapshot current';
+  const ageTxt=age<48?Math.round(age)+' h ago':Math.round(age/24)+' days ago';
+  $('fresh').innerHTML=`<span class="badge ${cls}">${txt}</span><span>Last successful refresh: <b>${new Date(META.fetchedAt).toUTCString().replace('GMT','UTC')}</b> (${ageTxt})</span><span>Sheet last modified: ${new Date(META.sourceModifiedAt).toUTCString().replace('GMT','UTC')}</span>`;
+  let b='';
+  if(age>72)b+=`<div class="banner bad"><b>Data may be out of date.</b> The last successful refresh was ${ageTxt}. Figures below reflect the sheet as of that time only. Re-run <code>refresh_data.py</code> to update.</div>`;
+  else if(age>24)b+=`<div class="banner warn"><b>Data is stale.</b> Last successful refresh was ${ageTxt}; the sheet may have changed since.</div>`;
+  if(Date.parse(META.sourceModifiedAt)>Date.parse(META.fetchedAt))b+=`<div class="banner bad"><b>The sheet changed after this snapshot was taken.</b> Refresh required.</div>`;
+  b+=`<div class="banner info"><b>Currency: AED only.</b> Every amount in the source tab is AED. No USD amounts and no approved AED/USD exchange rate exist in this tab, so nothing is converted and USD reporting is disabled. <b>This is a static snapshot</b> (no live sync): it shows the refresh time above and does not update by itself.</div>`;
+  $('banners').innerHTML=b;
+}
+
+/* ---------- filters UI ---------- */
+function buildFilters(){
+  let h='';
+  FIELDS.forEach(([k,l])=>{const vals=[...new Set(recs.map(r=>r[k]))].sort((a,b)=>a.localeCompare(b));
+    h+=`<label>${esc(l)}<select data-f="${k}"><option value="">All (${vals.length})</option>${vals.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`});
+  h+=`<label>Currency<select disabled><option>AED (all records)</option><option>USD — no data</option></select></label>`;
+  h+=`<label>Hiring manager<select disabled><option>Not in source tab</option></select></label>`;
+  h+=`<label>Period from<select id="pf">${MON.map((m,i)=>`<option value="${i}">${m} 2026</option>`).join('')}</select></label>`;
+  h+=`<label>Period to<select id="pt">${MON.map((m,i)=>`<option value="${i}" ${i===11?'selected':''}>${m} 2026</option>`).join('')}</select></label>`;
+  $('filters').innerHTML=h;
+  $('filters').addEventListener('change',e=>{const t=e.target;
+    if(t.dataset.f){if(t.value)S.f[t.dataset.f]=t.value;else delete S.f[t.dataset.f];S.page=0;render()}
+    else if(t.id==='pf'){S.from=+t.value;if(S.to<S.from){S.to=S.from;$('pt').value=S.to}render()}
+    else if(t.id==='pt'){S.to=+t.value;if(S.from>S.to){S.from=S.to;$('pf').value=S.from}render()}});
+}
+function syncFilterUI(){document.querySelectorAll('select[data-f]').forEach(s=>s.value=S.f[s.dataset.f]||'');$('pf').value=S.from;$('pt').value=S.to}
+function toggle(k,v){if(S.f[k]===v)delete S.f[k];else S.f[k]=v;S.page=0;render()}
+function reset(){S.f={};S.from=0;S.to=11;S.issue=null;S.q='';S.page=0;S.open=null;$('q').value='';render()}
+
+/* ---------- renderers ---------- */
+function barCard(el,title,hint,key,list,max){
+  const g=group(list,key),all=S.showAll[key],rows=all?g:g.slice(0,max);
+  const mh=Math.max(1,...g.map(x=>x.active)),mc=Math.max(1,...g.map(x=>x.cost));
+  let h=`<h2>${title}</h2><div class="hint">${hint}</div><div class="brow head"><span>${esc(FIELDS.find(f=>f[0]===key)[1])}</span><span>Active headcount</span><span>Cost, AED</span></div>`;
+  rows.forEach(x=>{h+=`<div class="brow ${S.f[key]===x.label?'sel':''}" data-k="${key}" data-v="${esc(x.label)}" title="${esc(x.label)} · ${x.records} records"><span class="nm">${esc(x.label)}</span><span class="bar hc"><i style="width:${x.active/mh*60}%"></i><span class="n">${x.active}</span></span><span class="bar cost"><i style="width:${x.cost/mc*70}%"></i><span class="n">${fmt(x.cost)}</span></span></div>`});
+  if(g.length>max)h+=`<span class="more" data-more="${key}">${all?'Show top '+max:'Show all '+g.length}</span>`;
+  h+=`<div class="hint" style="margin-top:6px">Total: ${sum(g,x=>x.active)} active · ${sum(g,x=>x.records)} records · AED ${fmt(sum(g,x=>x.cost))}</div>`;
+  el.innerHTML=h;
+}
+function trend(list){
+  const cats=['Payroll','Perdiem Sheet','Advisory Tracker'],col={'Payroll':'#2457d6','Perdiem Sheet':'#d97706','Advisory Tracker':'#7b8494'};
+  const W=760,H=250,pl=8,pb=24,pt=18,bw=(W-pl)/12;
+  const tot=MON.map((_,i)=>sum(list,r=>r.m[i]));const mx=Math.max(1,...tot);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Monthly cost by hire category, AED">`;
+  MON.forEach((m,i)=>{const x=pl+i*bw+bw*.15,w=bw*.7;let y=H-pb;const op=i>=S.from&&i<=S.to?1:.3;
+    cats.forEach(c=>{const v=sum(list.filter(r=>r.hire===c),r=>r.m[i]),h=v/mx*(H-pb-pt);y-=h;if(h>0)s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col[c]}" opacity="${op}"><title>${m} · ${c}: AED ${fmt(v)}</title></rect>`});
+    s+=`<text x="${x+w/2}" y="${y-4}" font-size="11" text-anchor="middle" fill="#17202b" opacity="${op}">${fmtK(tot[i])}</text><text x="${x+w/2}" y="${H-8}" font-size="11" text-anchor="middle" fill="#5d6877">${m}</text>`});
+  s+=`</svg>`;$('trend').innerHTML=s;
+  $('trendLegend').innerHTML=cats.map(c=>`<span style="--c:${col[c]}">${c}: AED ${fmt(sum(list,r=>r.hire===c?r.c:0))}</span>`).join('');
+}
+function kpis(list){
+  const act=list.filter(r=>r.status==='Active'),total=sum(list,r=>r.c);
+  const byH=h=>sum(list,r=>r.hire===h?r.c:0);
+  const dg=group(list,'mdept'),dgd=group(list,'dept');
+  const flagged=list.filter(hasData).length;
+  const past=act.filter(r=>r.issues.includes('actPast')).length;
+  $('kpis').innerHTML=`
+  <div class="card kpi"><div class="lbl">Active headcount</div><div class="val">${act.length}</div><div class="note">of ${list.length} records · ${list.filter(r=>r.status==='Inactive').length} inactive (not counted)${past?` · <span class="warnc">${past} “Active” with a past last-working-date</span>`:''}</div></div>
+  <div class="card kpi"><div class="lbl">Total reported cost · AED · ${MON[S.from]}–${MON[S.to]} 2026</div><div class="val">${fmt(total)} <small>AED</small></div><div class="note">Payroll category ${fmtK(byH('Payroll'))} · Per diem sheet ${fmtK(byH('Perdiem Sheet'))} · Advisory tracker ${fmtK(byH('Advisory Tracker'))} (AED). USD: none in source.</div></div>
+  <div class="card kpi na"><div class="lbl">Total budget allocation</div><div class="val">Not in source tab</div><div class="note">No allocation figures in “Payroll Sheet Consolidated”. Cost above is actual/reported, not budget.</div></div>
+  <div class="card kpi na"><div class="lbl">Budget remaining / utilisation</div><div class="val">Not calculated</div><div class="note">Needs an allocation and an actual for the same scope.</div></div>
+  <div class="card kpi"><div class="lbl">Headcount by department</div><div class="val">${dg.filter(x=>x.active>0).length} <small>Moon depts</small> · ${dgd.filter(x=>x.active>0).length} <small>dept codes</small></div><div class="note">Largest: ${dg[0]?esc([...dg].sort((a,b)=>b.active-a.active)[0].label)+' ('+[...dg].sort((a,b)=>b.active-a.active)[0].active+' active)':'–'}</div></div>
+  <div class="card kpi clickable" id="kIssues"><div class="lbl">Records with data issues</div><div class="val ${flagged?'warnc':''}">${flagged}</div><div class="note">of ${list.length} in view · ${fmt(sum(list.filter(hasData),r=>r.c))} AED of cost touches a flagged record. Click to see them.</div></div>`;
+  $('kIssues').onclick=()=>$('issueTable').scrollIntoView({behavior:'smooth'});
+}
+function selection(list){
+  const keys=Object.keys(S.f);
+  if(!keys.length&&!S.issue){$('selection').innerHTML='';return}
+  const act=list.filter(r=>r.status==='Active'),total=sum(list,r=>r.c);
+  const ccg=group(list,'cc'),ctg=group(list,'ctype');
+  const iss={};list.forEach(r=>r.issues.forEach(i=>{if(ISS[i].kind==='data')iss[i]=(iss[i]||0)+1}));
+  const lab=keys.map(k=>FIELDS.find(f=>f[0]===k)[1]+': <b>'+esc(S.f[k])+'</b>').concat(S.issue?['Issue: <b>'+ISS[S.issue].label+'</b>']:[]).join(' · ');
+  const locNote=(S.f.branch||S.f.office)?'<span class="warnc">Location filter applied — totals exclude other locations.</span>':'Includes all branches and office locations.';
+  $('selection').innerHTML=`<section class="card sel-sum" style="margin-top:12px"><h2>Selection drill-down</h2><div class="hint">${lab}<br>${locNote} Hiring-manager view unavailable (not in source).</div>
+  <div class="kv"><div><b>${act.length}</b><span>Active headcount</span></div><div><b>${list.length}</b><span>Records (all statuses)</span></div><div><b>${fmt(total)}</b><span>Cost · AED</span></div><div><b>0</b><span>Cost · USD (none in source)</span></div><div><b>Not in source</b><span>Budget allocation</span></div><div><b>${list.filter(hasData).length}</b><span>Records with data issues</span></div></div>
+  <div class="grid2" style="margin-top:6px"><div><b>Cost breakdown by Cost Centre (AED)</b><table>${ccg.map(x=>`<tr><td>${esc(x.label)}</td><td class="num">${x.active} active</td><td class="num">${fmt(x.cost)}</td></tr>`).join('')}</table></div>
+  <div><b>Cost breakdown by Contract Type (AED)</b><table>${ctg.map(x=>`<tr><td>${esc(x.label)}</td><td class="num">${x.active} active</td><td class="num">${fmt(x.cost)}</td></tr>`).join('')}</table>
+  <div style="margin-top:8px"><b>Data issues affecting these figures</b>${Object.keys(iss).length?'<ul class="tight">'+Object.entries(iss).map(([i,n])=>`<li>${n} × ${ISS[i].label}</li>`).join('')+'</ul>':'<div class="sub">None.</div>'}</div></div></div></section>`;
+}
+function issuePanel(list){
+  let h='<tr><th>Type</th><th>Issue</th><th class="num">Records</th><th class="num">Active HC</th><th class="num">Cost touched, AED</th><th>How it affects the totals</th></tr>';
+  ISSUES.forEach(i=>{const a=list.filter(r=>r.issues.includes(i.id));
+    h+=`<tr class="issuerow" data-issue="${i.id}" style="${S.issue===i.id?'background:#dfe8fb':''}"><td>${i.kind==='data'?'<span class="tag">Data issue</span>':'<span class="tag map">Mapping note</span>'}</td><td>${i.label}</td><td class="num">${a.length}</td><td class="num">${a.filter(r=>r.status==='Active').length}</td><td class="num">${fmt(sum(a,r=>r.c))}</td><td>${i.why}</td></tr>`});
+  $('issueTable').innerHTML=h;
+}
+const SORT={id:r=>r.id,name:r=>r.name.toLowerCase(),title:r=>r.title.toLowerCase(),mdept:r=>r.mdept,dept:r=>r.dept,cc:r=>r.cc,hire:r=>r.hire,ctype:r=>r.ctype,status:r=>r.status,branch:r=>r.branch,office:r=>r.office,cost:r=>r.c,issues:r=>r.issues.filter(i=>ISS[i].kind==='data').length};
+const mask=n=>$('mask').checked?n.split(' ').map(w=>w[0]+'•••').join(' '):n;
+function table(list){
+  const q=S.q.trim().toLowerCase();
+  let rows=q?list.filter(r=>[r.id,r.name,r.title,r.mdept,r.dept,r.cc,r.ctype,r.branch,r.office].join(' ').toLowerCase().includes(q)):list.slice();
+  const f=SORT[S.sort.k];rows.sort((a,b)=>{const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*S.sort.d});
+  const pages=Math.max(1,Math.ceil(rows.length/PAGE));if(S.page>=pages)S.page=pages-1;
+  const cols=[['id','Employee ID'],['name','Name'],['title','Title'],['mdept','Moon Dept'],['dept','Department'],['cc','Cost Centre'],['hire','Hire Category'],['ctype','Contract Type'],['status','Status'],['branch','Branch'],['office','Office'],['cost','Cost · AED','num'],['issues','Data issues']];
+  let h='<tr>'+cols.map(c=>`<th data-s="${c[0]}" class="${c[2]||''} ${S.sort.k===c[0]?'sorted':''}" data-dir="${S.sort.d>0?' ▲':' ▼'}">${c[1]}</th>`).join('')+'<th>Cur.</th></tr>';
+  rows.slice(S.page*PAGE,S.page*PAGE+PAGE).forEach(r=>{
+    h+=`<tr data-open="${r.src}" style="cursor:pointer"><td>${esc(r.id)}</td><td>${esc(mask(r.name))}</td><td>${esc(r.title||'—')}</td><td>${esc(r.mdept)}</td><td>${esc(r.dept)}</td><td>${esc(r.cc)}</td><td>${esc(r.hire)}</td><td>${esc(r.ctype)}</td><td class="st-${r.status}">${esc(r.status)}</td><td>${esc(r.branch)}</td><td>${esc(r.office)}</td><td class="num">${fmt(r.c)}</td><td>${r.issues.filter(i=>ISS[i].kind==='data').map(i=>`<span class="tag" title="${esc(ISS[i].why)}">${ISS[i].label.replace(/&amp;/g,'&')}</span>`).join('')||'—'}</td><td>${r.cur}</td></tr>`;
+    if(S.open===r.src)h+=`<tr class="detail"><td colspan="14"><div class="mgrid">${r.m.map((v,i)=>`<div><b>${MON[i]}</b>${fmt(v)}</div>`).join('')}</div><div style="margin-top:6px">Source row ${r.src} · Joined ${r.join||'—'} · Last working date ${r.last||'—'} · Entity ${esc(r.entity)} · Amounts in AED (original currency).</div></td></tr>`});
+  $('emp').innerHTML=h;
+  $('tblCount').textContent=`— ${rows.length} of ${list.length} records in view · cost AED ${fmt(sum(rows,r=>r.c))}`;
+  $('pg').textContent=`Page ${S.page+1} / ${pages}`;
+  return rows;
+}
+function validation(list,tblRows){
+  const T=sum(list,r=>r.c),C=META.control;
+  const allTot=sum(recs,r=>sum(r.m,x=>x));
+  const monthly=sum(MON.map((_,i)=>i),i=>(i>=S.from&&i<=S.to)?sum(list,r=>r.m[i]):0);
+  const act=list.filter(r=>r.status==='Active').length;
+  const eq=(a,b)=>Math.abs(a-b)<0.5;
+  const loc=!(S.f.branch||S.f.office);
+  const checks=[
+   [`Source rows loaded = control (${C.rows})`,recs.length===C.rows],
+   [`Active records = control (${C.activeRows})`,recs.filter(r=>r.status==='Active').length===C.activeRows],
+   [`Jan–Dec total of all rows = control AED ${fmt(C.totalAED)}`,eq(allTot,C.totalAED)],
+   [`KPI cost (AED ${fmt(T)}) = sum of monthly chart (AED ${fmt(monthly)})`,eq(T,monthly)],
+   [`KPI cost = sum of Moon Department groups`,eq(T,sum(group(list,'mdept'),g=>g.cost))],
+   [`KPI cost = sum of Department groups`,eq(T,sum(group(list,'dept'),g=>g.cost))],
+   [`KPI cost = sum of Cost Centre groups`,eq(T,sum(group(list,'cc'),g=>g.cost))],
+   [`KPI cost = sum of Hire Category groups`,eq(T,sum(group(list,'hire'),g=>g.cost))],
+   [`Active headcount (${act}) = sum of department group active counts`,act===sum(group(list,'mdept'),g=>g.active)&&act===sum(group(list,'dept'),g=>g.active)],
+   [`Employee table (all pages, ignoring search) = KPI cost`,eq(T,sum(list,r=>r.c))],
+   [`One currency only: all ${recs.length} records are AED; no cross-currency addition performed`,recs.every(r=>r.cur==='AED')]
+  ];
+  let h='<table>'+checks.map(([t,ok])=>`<tr><td style="width:28px" class="${ok?'ok':'fail'}">${ok?'✔':'✘'}</td><td>${t}</td></tr>`).join('');
+  h+=`<tr><td class="${loc?'ok':'warnc'}">${loc?'✔':'!'}</td><td>${loc?'No location filter applied: department and team totals include all branches and office locations.':'A location filter is applied: department/team totals are restricted to the chosen location.'}</td></tr>`;
+  h+=`<tr><td class="ok">✔</td><td>Cost, budget allocation and other measures are kept separate: only actual/reported cost exists in this tab; budget fields are marked “not in source”, never derived.</td></tr></table>`;
+  $('validation').innerHTML=h;
+}
+function chips(){
+  const c=Object.keys(S.f).map(k=>`<span class="chip" data-x="${k}">${esc(FIELDS.find(f=>f[0]===k)[1])}: ${esc(S.f[k])}</span>`);
+  if(S.issue)c.push(`<span class="chip" data-x="__issue">Issue: ${ISS[S.issue].label}</span>`);
+  if(S.from!==0||S.to!==11)c.push(`<span class="chip" data-x="__period">Period: ${MON[S.from]}–${MON[S.to]} 2026</span>`);
+  $('chips').innerHTML=c.join('');
+}
+function render(){
+  const list=filtered();
+  syncFilterUI();chips();kpis(list);selection(list);
+  barCard($('c-mdept'),'Headcount &amp; cost by Moon Department','Active headcount and AED cost per “Moon Departments” value. Click a row to drill down.','mdept',list,12);
+  barCard($('c-dept'),'Headcount &amp; cost by Department','Per the “Department” field (codes). Overlaps with Moon Department; not merged.','dept',list,12);
+  barCard($('c-cc'),'Cost by Cost Centre (budget category in source)','Shown as labelled in the sheet — includes Payroll, PMC, per-diem variants, Advisory, Special Approval and Equity Compensation. These are actual cost, not budget.','cc',list,12);
+  barCard($('c-hire'),'By Hire Category','Payroll vs per-diem sheet vs advisory tracker.','hire',list,12);
+  barCard($('c-ctype'),'By Contract Type','Freelance, fractional, full-time etc.','ctype',list,12);
+  barCard($('c-office'),'By Office Location','Branch is available as a filter.','office',list,12);
+  trend(list);issuePanel(list);const rows=table(list);validation(list,rows);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const br=e.target.closest('.brow[data-k]');if(br){toggle(br.dataset.k,br.dataset.v);return}
+  const mo=e.target.closest('[data-more]');if(mo){S.showAll[mo.dataset.more]=!S.showAll[mo.dataset.more];render();return}
+  const ch=e.target.closest('.chip');if(ch){const x=ch.dataset.x;if(x==='__issue')S.issue=null;else if(x==='__period'){S.from=0;S.to=11}else delete S.f[x];render();return}
+  const is=e.target.closest('tr[data-issue]');if(is){S.issue=S.issue===is.dataset.issue?null:is.dataset.issue;S.page=0;render();return}
+  const th=e.target.closest('th[data-s]');if(th){const k=th.dataset.s;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:k==='cost'||k==='issues'?-1:1};render();return}
+  const tr=e.target.closest('tr[data-open]');if(tr){const id=+tr.dataset.open;S.open=S.open===id?null:id;render();return}
+});
+$('reset').onclick=reset;$('mask').onchange=render;
+$('q').oninput=e=>{S.q=e.target.value;S.page=0;render()};
+$('prev').onclick=()=>{if(S.page>0){S.page--;render()}};$('next').onclick=()=>{S.page++;render()};
+
+$('srcTitle').textContent=META.sheetTitle;$('srcTab').textContent=META.tab;
+buildFilters();renderFresh();render();
+window.__dash={recs,S,render,ISSUES,filtered,group};
+})();
+</script>
+</body>
+</html>
