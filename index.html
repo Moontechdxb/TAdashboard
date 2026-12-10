@@ -994,7 +994,7 @@ document.getElementById('bnf-all').addEventListener('click',()=>{
 });
 async function loadBnFunnel(){
   if(LOCKED) return;
-  if(!BN_API){renderBnFunnel(BN_SAMPLE,'SAMPLE DATA — not connected yet. Deploy the bottleneck Apps Script and paste its URL into BN_API in index.html. Colours: green ≤ 3 days, amber ≤ 7, red > 7.','sample');return;}
+  if(!BN_API){renderBnFunnel([],'Live data not connected yet — no numbers are shown until the bottleneck data script is deployed and its URL is set in BN_API.','');return;}
   if(!KEY){renderBnFunnel([],'Open the dashboard with your admin key (?key=…) to load Slack and Teamtailor data.','');return;}
   try{
     const res=await fetch(BN_API+'?key='+encodeURIComponent(KEY));
@@ -1002,7 +1002,7 @@ async function loadBnFunnel(){
     const json=await res.json();
     if(json&&json.error) throw new Error(json.error);
     if(!Array.isArray(json)) throw new Error('Unexpected response');
-    renderBnFunnel(json,'Live from Teamtailor (stage counts) and Slack (time from a TA post to the first hiring-manager reply, last 90 days).','');
+    renderBnFunnel(json,'Bottleneck roles only. Teamtailor stage counts and Slack review-request history, snapshot of the private bottleneck data sheet. Green up to 3 days, amber up to 7, red above.','');
   }catch(e){renderBnFunnel([],'Could not load funnel data: '+e.message,'err');}
 }
 
