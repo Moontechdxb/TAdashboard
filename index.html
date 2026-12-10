@@ -76,7 +76,9 @@ body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e8eaf0;f
 .bnf-tools button:hover{background:#374151}
 .bnx{background:none;border:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-align:left;padding:2px 0;display:flex;align-items:center;gap:8px}
 .bnx:focus-visible,.bnf-tools button:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
-.bnr td.tdp{max-width:none;min-width:200px;overflow:visible;text-overflow:clip;white-space:normal}
+.tbl.rsz .bnr td.tdp{overflow:hidden;text-overflow:clip;white-space:normal}
+#bnf-table.rsz{min-width:1000px}
+#bnf-table th{white-space:normal}
 .bnx{white-space:normal}
 .bnc{display:inline-block;width:12px;color:#9ca3af}
 tr.bnd>td{background:rgba(255,255,255,.03);padding:0!important;white-space:normal}
@@ -300,6 +302,12 @@ tr.bnd>td{background:rgba(255,255,255,.03);padding:0!important;white-space:norma
           <select class="fsel2" id="pCat" onchange="renderPipeline()">
             <option value="All">All budget categories</option>
           </select>
+          <select class="fsel2" id="pHM" onchange="renderPipeline()">
+            <option value="All">All hiring managers</option>
+          </select>
+          <select class="fsel2" id="pConcern" onchange="renderPipeline()">
+            <option value="All">All concern persons</option>
+          </select>
           <div class="chips" id="ov-chips">
             <span class="chip active" onclick="setOv(this,'All')">All</span>
             <span class="chip" onclick="setOv(this,'Yes')">Over SLA only</span>
@@ -371,11 +379,11 @@ tr.bnd>td{background:rgba(255,255,255,.03);padding:0!important;white-space:norma
         </div>
         <div class="card" style="margin-top:14px"><h3>Hiring funnel &amp; hiring-manager response</h3>
           <div class="bnf-note" id="bnf-note"></div>
-          <div class="bnf-tools" id="bnf-tools"><span>Click a role to see every review request and how long the hiring manager took.</span><button type="button" id="bnf-all">Expand all</button></div>
-          <div class="twrap"><table class="tbl" id="bnf-table">
+          <div class="bnf-tools" id="bnf-tools"><span>Click a role to see every review request · drag a column edge to resize it · double-click the edge to fit content.</span><button type="button" id="bnf-all">Expand all</button></div>
+          <div class="twrap"><table class="tbl rsz" id="bnf-table">
             <thead><tr>
-              <th>Role</th><th>Slack channel</th><th>Sourced</th><th>Screened</th><th>Interviewed</th>
-              <th>Review requests</th><th>Avg days to feedback</th><th>Longest wait (days)</th><th>Total days waiting</th><th>Still waiting</th>
+              <th style="width:230px">Role</th><th style="width:150px">Slack channel</th><th style="width:80px">Sourced</th><th style="width:80px">Screened</th><th style="width:90px">Interviewed</th>
+              <th style="width:90px">Review requests</th><th style="width:110px">Avg days to feedback</th><th style="width:110px">Longest wait (days)</th><th style="width:100px">Total days waiting</th><th style="width:90px">Still waiting</th>
             </tr></thead>
             <tbody id="bnf-tbody"></tbody>
           </table></div>
@@ -424,14 +432,16 @@ if(URLP.get('hm')) GF.hm=URLP.get('hm');
 if(URLP.get('dept')) GF.dept=URLP.get('dept');
 if(URLP.get('company')) GF.company=URLP.get('company');
 if(URLP.get('recruiter')) GF.recruiter=URLP.get('recruiter');
-let PF={status:'Open',roleType:'All',ov:'All',cat:'All'};
+let PF={status:'Open',roleType:'All',ov:'All',cat:'All',hm:'All',concern:'All'};
 
 /* ══ HELPERS ══ */
 function show(id){document.getElementById(id).style.display='';}
 function hide(id){document.getElementById(id).style.display='none';}
 function setOpts(id,allLabel,vals){
   const s=document.getElementById(id);
-  s.innerHTML=`<option value="All">${allLabel}</option>`+vals.map(v=>`<option value="${v}">${v}</option>`).join('');
+  const prev=s.value;
+  s.innerHTML=`<option value="All">${allLabel}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  if(prev&&vals.includes(prev)) s.value=prev;
 }
 
 /* ══ DATE RANGE ══ */
@@ -490,6 +500,8 @@ function pd(){
     if(PF.status!=='All'&&r.status!==PF.status) return false;
     if(PF.roleType!=='All'&&r.roleType!==PF.roleType) return false;
     if(PF.cat!=='All'&&r.cat!==PF.cat) return false;
+    if(PF.hm!=='All'&&r.hm!==PF.hm) return false;
+    if(PF.concern!=='All'&&r.concern!==PF.concern) return false;
     if(PF.ov==='Yes'&&r.daysOver===0) return false;
     if(PF.ov==='No'&&r.daysOver>0) return false;
     return true;
@@ -588,6 +600,8 @@ async function loadData(){
     setOpts('gDept','All departments',depts);
     const cats=[...new Set(RAW.map(r=>r.cat).filter(c=>c))].sort();
     setOpts('pCat','All budget categories',cats);
+    setOpts('pHM','All hiring managers',[...new Set(RAW.map(r=>r.hm).filter(Boolean))].sort());
+    setOpts('pConcern','All concern persons',[...new Set(RAW.map(r=>r.concern).filter(Boolean))].sort());
     hide('g-loading');show('g-pages');
     document.getElementById('tb-time').textContent='Live · '+new Date().toLocaleTimeString();
     renderAll();
@@ -863,6 +877,8 @@ function setOv(el,v){document.querySelectorAll('#ov-chips .chip').forEach(c=>c.c
 document.getElementById('pStatus').addEventListener('change',function(){PF.status=this.value;renderPipeline();});
 document.getElementById('pRoleType').addEventListener('change',function(){PF.roleType=this.value;renderPipeline();});
 document.getElementById('pCat').addEventListener('change',function(){PF.cat=this.value;renderPipeline();});
+document.getElementById('pHM').addEventListener('change',function(){PF.hm=this.value;renderPipeline();});
+document.getElementById('pConcern').addEventListener('change',function(){PF.concern=this.value;renderPipeline();});
 
 /* ══ COLUMN RESIZE ══ */
 function debugShortlist(){
@@ -1076,6 +1092,7 @@ function showToast(html){
 
 initColResize('p-table');
 initColResize('bn-table');
+initColResize('bnf-table');
 
 setInterval(loadData,5*60*1000);
 loadData();
