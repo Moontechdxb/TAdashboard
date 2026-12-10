@@ -71,6 +71,21 @@ body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e8eaf0;f
 .bnf-note{font-size:12px;color:#9ca3af;margin-bottom:12px;line-height:1.5}
 .bnf-note.sample{color:#fde68a;background:rgba(251,191,36,.08);border:1px dashed rgba(251,191,36,.35);border-radius:8px;padding:8px 12px}
 .bnf-note.err{color:#fca5a5}
+.bnf-tools{display:none;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px;color:#6b7280}
+.bnf-tools button{background:#1f2937;border:1px solid #374151;color:#d1d5db;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer}
+.bnf-tools button:hover{background:#374151}
+.bnx{background:none;border:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-align:left;padding:2px 0;display:flex;align-items:center;gap:8px}
+.bnx:focus-visible,.bnf-tools button:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+.bnr td.tdp{max-width:none;min-width:200px;overflow:visible;text-overflow:clip;white-space:normal}
+.bnx{white-space:normal}
+.bnc{display:inline-block;width:12px;color:#9ca3af}
+tr.bnd>td{background:rgba(255,255,255,.03);padding:0!important;white-space:normal}
+.bnp{padding:12px 16px 14px 32px}
+.bnn{font-size:12px;color:#9ca3af;line-height:1.55;margin-bottom:10px;max-width:980px}
+.bnl{width:100%;border-collapse:collapse;font-size:11.5px}
+.bnl th{text-align:left;color:#6b7280;font-weight:600;padding:4px 8px;border-bottom:1px solid #2d3748}
+.bnl td{padding:5px 8px;border-bottom:1px solid #1f2937;white-space:normal;vertical-align:top}
+.bnl-none{font-size:12px;color:#6b7280}
 .lock-banner{background:rgba(74,222,154,.08);border:1px solid rgba(74,222,154,.2);border-radius:10px;padding:8px 14px;margin-bottom:16px;font-size:12px;color:#4ade9a;display:none}
 #p-table.hide-budget th:nth-child(14),#p-table.hide-budget td:nth-child(14),
 #p-table.hide-budget th:nth-child(15),#p-table.hide-budget td:nth-child(15){display:none}
@@ -356,10 +371,11 @@ body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e8eaf0;f
         </div>
         <div class="card" style="margin-top:14px"><h3>Hiring funnel &amp; hiring-manager response</h3>
           <div class="bnf-note" id="bnf-note"></div>
+          <div class="bnf-tools" id="bnf-tools"><span>Click a role to see every review request and how long the hiring manager took.</span><button type="button" id="bnf-all">Expand all</button></div>
           <div class="twrap"><table class="tbl" id="bnf-table">
             <thead><tr>
               <th>Role</th><th>Slack channel</th><th>Sourced</th><th>Screened</th><th>Interviewed</th>
-              <th>HM avg reply (days)</th><th>Slowest reply (days)</th><th>Waiting on HM</th><th>In sheet</th>
+              <th>Review requests</th><th>Avg days to feedback</th><th>Longest wait (days)</th><th>Total days waiting</th><th>Still waiting</th>
             </tr></thead>
             <tbody id="bnf-tbody"></tbody>
           </table></div>
@@ -907,31 +923,62 @@ function initColResize(tableId){
 }
 /* ══ BOTTLENECK FUNNEL + HM RESPONSE (separate API: BN_API) ══ */
 const BN_SAMPLE=[
-  {role:'Sample role A',channel:'ta_sample_a',sourced:42,screened:18,interviewed:6,hm_avg_days:1.5,hm_max_days:3,pending:1},
-  {role:'Sample role B',channel:'ta_sample_b',sourced:30,screened:11,interviewed:4,hm_avg_days:4.2,hm_max_days:9,pending:3},
-  {role:'Sample role C',channel:'ta_sample_c',sourced:55,screened:20,interviewed:9,hm_avg_days:2.4,hm_max_days:5,pending:0}
+  {role:'Sample role A',channel:'ta_sample_a',sourced:42,screened:18,interviewed:6,n:2,avg:1.5,max:2,total:3,pending:0,note:'Sample evidence note: how the numbers were worked out appears here.',
+   details:[{d:'1 Jan',who:'Hiring manager 1',what:'3 candidates shared',days:1,out:'Feedback given'},{d:'8 Jan',who:'Hiring manager 1',what:'2 candidates shared',days:2,out:'Feedback given'}]},
+  {role:'Sample role B',channel:'ta_sample_b',sourced:30,screened:11,interviewed:4,n:3,avg:4.2,max:9,total:21.6,pending:1,note:'Sample evidence note.',
+   details:[{d:'2 Jan',who:'Hiring manager 2',what:'4 candidates shared',days:9,out:'Feedback given'},{d:'20 Jan',who:'Hiring manager 2',what:'1 candidate shared',days:2,out:'Feedback given'},{d:'1 Feb',who:'Hiring manager 2',what:'3 candidates shared',days:10.6,open:true,out:'No feedback yet'}]},
+  {role:'Sample role C',channel:'ta_sample_c',sourced:55,screened:20,interviewed:9,n:0,avg:null,max:null,total:null,pending:0,note:'',details:[]}
 ];
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function renderBnFunnel(rows,note,cls){
   const n=document.getElementById('bnf-note');
   n.className='bnf-note'+(cls?' '+cls:'');
   n.textContent=note;
-  const known=new Set(RAW.map(r=>r.pos.toLowerCase()));
   const num=v=>(v===null||v===undefined||v==='')?'—':v;
-  const dcls=v=>v===null||v===undefined||v===''?'':(v>3?'dr':v>1.5?'da':'dg');
-  document.getElementById('bnf-tbody').innerHTML=rows.length?rows.map(r=>{
-    const a=r.hm_avg_days,m=r.hm_max_days;
-    const inSheet=cls==='sample'?'—':(known.has(String(r.role||'').toLowerCase())?'Yes':'Not matched');
-    return '<tr><td class="tdp" title="'+esc(r.role)+'">'+esc(r.role)+'</td><td>'+esc(r.channel||'—')+'</td>'
+  const dcls=v=>v===null||v===undefined||v===''?'':(v>7?'dr':v>3?'da':'dg');
+  const dchip=v=>dcls(v)?'<span class="dc '+dcls(v)+'">'+v+'</span>':'—';
+  const tools=document.getElementById('bnf-tools');
+  tools.style.display=rows.length?'flex':'none';
+  document.getElementById('bnf-tbody').innerHTML=rows.length?rows.map((r,i)=>{
+    const avg=r.avg!==undefined?r.avg:r.hm_avg_days, mx=r.max!==undefined?r.max:r.hm_max_days;
+    const det=Array.isArray(r.details)?r.details:[];
+    const id='bnd-'+i;
+    const ledger=det.length?'<table class="bnl"><thead><tr><th>Shared</th><th>Reviewer</th><th>What</th><th>Days</th><th>Outcome</th></tr></thead><tbody>'
+      +det.map(d=>'<tr><td>'+esc(d.d)+'</td><td>'+esc(d.who)+'</td><td>'+esc(d.what)+'</td><td>'
+        +(d.open?'<span class="dc dr">'+esc(d.days)+' open</span>':dchip(d.days))+'</td><td>'+esc(d.out)+'</td></tr>').join('')
+      +'</tbody></table>':'<div class="bnl-none">No review requests found in Slack for this role.</div>';
+    return '<tr class="bnr"><td class="tdp"><button type="button" class="bnx" aria-expanded="false" aria-controls="'+id+'" title="'+esc(r.role)+'"><span class="bnc">▸</span>'+esc(r.role)+'</button></td>'
+      +'<td>'+esc(r.channel||'—')+'</td>'
       +'<td>'+num(r.sourced)+'</td><td>'+num(r.screened)+'</td><td>'+num(r.interviewed)+'</td>'
-      +'<td>'+(dcls(a)?'<span class="dc '+dcls(a)+'">'+a+'</span>':'—')+'</td>'
-      +'<td>'+(dcls(m)?'<span class="dc '+dcls(m)+'">'+m+'</span>':'—')+'</td>'
-      +'<td>'+num(r.pending)+'</td><td>'+inSheet+'</td></tr>';
-  }).join(''):'<tr><td colspan="9" style="text-align:center;color:#4b5563;padding:24px">No roles returned.</td></tr>';
+      +'<td>'+num(r.n)+'</td><td>'+dchip(avg)+'</td><td>'+dchip(mx)+'</td><td style="font-weight:700">'+num(r.total)+'</td><td>'+num(r.pending)+'</td></tr>'
+      +'<tr class="bnd" id="'+id+'" hidden><td colspan="10"><div class="bnp">'
+      +(r.note?'<div class="bnn">'+esc(r.note)+'</div>':'')+ledger+'</div></td></tr>';
+  }).join(''):'<tr><td colspan="10" style="text-align:center;color:#4b5563;padding:24px">No roles returned.</td></tr>';
+  bnSyncAll();
 }
+function bnToggle(btn,open){
+  const exp=open===undefined?btn.getAttribute('aria-expanded')!=='true':open;
+  btn.setAttribute('aria-expanded',exp?'true':'false');
+  btn.querySelector('.bnc').textContent=exp?'▾':'▸';
+  const d=document.getElementById(btn.getAttribute('aria-controls'));
+  if(d) d.hidden=!exp;
+}
+function bnSyncAll(){
+  const b=document.querySelectorAll('#bnf-tbody .bnx');
+  const all=b.length&&[...b].every(x=>x.getAttribute('aria-expanded')==='true');
+  const t=document.getElementById('bnf-all'); if(t) t.textContent=all?'Collapse all':'Expand all';
+}
+document.getElementById('bnf-tbody').addEventListener('click',e=>{
+  const b=e.target.closest('.bnx'); if(!b) return; bnToggle(b); bnSyncAll();
+});
+document.getElementById('bnf-all').addEventListener('click',()=>{
+  const b=[...document.querySelectorAll('#bnf-tbody .bnx')];
+  const open=!b.every(x=>x.getAttribute('aria-expanded')==='true');
+  b.forEach(x=>bnToggle(x,open)); bnSyncAll();
+});
 async function loadBnFunnel(){
   if(LOCKED) return;
-  if(!BN_API){renderBnFunnel(BN_SAMPLE,'SAMPLE DATA — not connected yet. Deploy the bottleneck Apps Script and paste its URL into BN_API in index.html. Colours: green ≤ 1.5 days, amber ≤ 3, red > 3 (average hiring-manager reply).','sample');return;}
+  if(!BN_API){renderBnFunnel(BN_SAMPLE,'SAMPLE DATA — not connected yet. Deploy the bottleneck Apps Script and paste its URL into BN_API in index.html. Colours: green ≤ 3 days, amber ≤ 7, red > 7.','sample');return;}
   if(!KEY){renderBnFunnel([],'Open the dashboard with your admin key (?key=…) to load Slack and Teamtailor data.','');return;}
   try{
     const res=await fetch(BN_API+'?key='+encodeURIComponent(KEY));
