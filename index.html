@@ -69,8 +69,8 @@ body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e8eaf0;f
 .sh-opts{display:flex;gap:14px;margin-bottom:12px;font-size:12px;color:#9ca3af}
 .sh-opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .lock-banner{background:rgba(74,222,154,.08);border:1px solid rgba(74,222,154,.2);border-radius:10px;padding:8px 14px;margin-bottom:16px;font-size:12px;color:#4ade9a;display:none}
-#p-table.hide-budget th:nth-child(13),#p-table.hide-budget td:nth-child(13),
-#p-table.hide-budget th:nth-child(14),#p-table.hide-budget td:nth-child(14){display:none}
+#p-table.hide-budget th:nth-child(14),#p-table.hide-budget td:nth-child(14),
+#p-table.hide-budget th:nth-child(15),#p-table.hide-budget td:nth-child(15){display:none}
 .content{padding:24px 28px;flex:1}
 .page{display:none}.page.active{display:block}
 .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;gap:12px;color:#6b7280}
@@ -291,7 +291,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e8eaf0;f
         <div class="card"><h3>Pipeline health table</h3>
           <div class="rz-hint">↔ Drag the edge of a column header to resize · double-click the edge to fit content · hover a cell to see full text</div>
           <div class="twrap"><table class="tbl rsz" id="p-table">
-            <thead><tr><th style="width:36px">#</th><th style="width:210px">Position</th><th style="width:80px">Company</th><th style="width:85px">Recruiter</th><th style="width:190px">Stage</th><th style="width:110px">Last update</th><th style="width:75px">Days open</th><th style="width:52px">SLA</th><th style="width:75px">Over SLA</th><th style="width:200px">Weekly update</th><th style="width:90px">HM</th><th style="width:90px">Role type</th><th style="width:95px">Budget AED</th><th style="width:110px">Category</th><th style="width:75px">Sourced</th><th style="width:90px">Shortlist</th><th style="width:110px">Action</th></tr></thead>
+            <thead><tr><th style="width:36px">#</th><th style="width:210px">Position</th><th style="width:80px">Company</th><th style="width:85px">Recruiter</th><th style="width:190px">Stage</th><th style="width:110px">Last update</th><th style="width:75px">Days open</th><th style="width:52px">SLA</th><th style="width:75px">Over SLA</th><th style="width:200px">Weekly update</th><th style="width:90px">HM</th><th style="width:110px">Concern person</th><th style="width:90px">Role type</th><th style="width:95px">Budget AED</th><th style="width:110px">Category</th><th style="width:75px">Sourced</th><th style="width:90px">Shortlist</th><th style="width:110px">Action</th></tr></thead>
             <tbody id="p-tbody"></tbody>
           </table></div>
         </div>
@@ -523,6 +523,7 @@ function parseRow(r){
     budget:parseInt(String(r.Budget_AED||'').replace(/[^0-9]/g,''))||0,
     cat:String(r['Budget category']||r.Budget_category||'').trim(),
     hm:String(r.Hiring_Manager||'').trim(),
+    concern:String(F('Concern Person')||'').trim(),
     openDate:String(r.Open_Date||'').trim(),
     closedDate:String(r.Closed_Date||'').trim(),
     lastUpdate:(function(){
@@ -701,7 +702,7 @@ function renderPipeline(){
   document.getElementById('p-tbody').innerHTML=d.map((r,i)=>{
     const o=r.daysOver,cl=o>30?'dr':o>0?'da':'dg';
     const tt=s=>String(s||'').replace(/"/g,'&quot;');
-    return`<tr><td style="color:#4b5563">${i+1}</td><td class="tdp" title="${tt(r.pos)}">${r.pos}</td><td title="${tt(r.company)}">${r.company}</td><td>${r.recruiter}</td><td style="color:#9ca3af" title="${tt(r.stage)}">${r.stage}</td><td style="color:#9ca3af;font-size:11px" title="${tt(r.lastUpdate)}">${r.lastUpdate||'—'}</td><td style="font-weight:600">${r.days}</td><td style="color:#6b7280">${r.sla}</td><td><span class="dc ${cl}">${o}</span></td><td style="color:#cbd5e1;font-size:11px;line-height:1.4" title="${tt(r.weeklyUpdate)}">${r.weeklyUpdate||'—'}</td><td title="${tt(r.hm)}">${r.hm}</td><td>${r.roleType}</td><td style="color:#9ca3af">${r.budget?r.budget.toLocaleString():'—'}</td><td style="font-size:11px;color:#6b7280" title="${tt(r.cat)}">${r.cat}</td><td style="text-align:center">${r.sourced||'—'}</td><td>${r.weeklyUrl?`<a href="${r.weeklyUrl}" target="_blank" rel="noopener" class="wlink">🔗 Open</a>`:'—'}</td><td>${o>0?`<button class="esc-btn" onclick="escalate('${tt(r.pos).replace(/'/g,"\\'")}',${r.days},${o})">⚡ Escalate</button>`:''}</td></tr>`;
+    return`<tr><td style="color:#4b5563">${i+1}</td><td class="tdp" title="${tt(r.pos)}">${r.pos}</td><td title="${tt(r.company)}">${r.company}</td><td>${r.recruiter}</td><td style="color:#9ca3af" title="${tt(r.stage)}">${r.stage}</td><td style="color:#9ca3af;font-size:11px" title="${tt(r.lastUpdate)}">${r.lastUpdate||'—'}</td><td style="font-weight:600">${r.days}</td><td style="color:#6b7280">${r.sla}</td><td><span class="dc ${cl}">${o}</span></td><td style="color:#cbd5e1;font-size:11px;line-height:1.4" title="${tt(r.weeklyUpdate)}">${r.weeklyUpdate||'—'}</td><td title="${tt(r.hm)}">${r.hm}</td><td title="${tt(r.concern)}">${r.concern||'—'}</td><td>${r.roleType}</td><td style="color:#9ca3af">${r.budget?r.budget.toLocaleString():'—'}</td><td style="font-size:11px;color:#6b7280" title="${tt(r.cat)}">${r.cat}</td><td style="text-align:center">${r.sourced||'—'}</td><td>${r.weeklyUrl?`<a href="${r.weeklyUrl}" target="_blank" rel="noopener" class="wlink">🔗 Open</a>`:'—'}</td><td>${o>0?`<button class="esc-btn" onclick="escalate('${tt(r.pos).replace(/'/g,"\\'")}',${r.days},${o})">⚡ Escalate</button>`:''}</td></tr>`;
   }).join('');
 }
 
