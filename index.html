@@ -433,6 +433,7 @@ body.light details.kx>summary .kx-s{color:#0f172a}
       <div class="page" id="page-kpi">
         <div class="kpi-flt">
           <select class="fsel2" id="kDept" onchange="renderKPI()"><option value="All">All departments</option></select>
+          <select class="fsel2" id="kRec" onchange="renderKPI()"><option value="All">All recruiters</option></select>
           <select class="fsel2" id="kPos" onchange="renderKPI()" style="min-width:220px"><option value="All">All positions</option></select>
           <span class="fl-note" id="kAsOf"></span>
         </div>
@@ -449,7 +450,7 @@ body.light details.kx>summary .kx-s{color:#0f172a}
 
         <div class="kpi-sec">
           <div class="kpi-h"><h2>Roles not closed yet</h2><span>Open roles · actual days open up to today</span></div>
-          <div class="kpi-tiles" id="k-open-tiles"></div>
+          <div class="kpi-tiles" id="k-open-tiles" style="grid-template-columns:repeat(4,1fr)"></div>
           <details class="card kx"><summary><span class="kx-t">Days open to date, by role</span><span class="kx-s" id="k-open-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Recruiter</th><th>Hiring manager</th><th>Opened</th><th class="num">Days open</th><th class="num">SLA</th><th class="num">Over SLA</th></tr></thead><tbody id="k-open-tbody"></tbody></table></div></details>
         </div>
 
@@ -465,7 +466,7 @@ body.light details.kx>summary .kx-s{color:#0f172a}
             <div class="card"><h3>Slack review requests, by reviewer</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Reviewer</th><th class="num">Requests</th><th class="num">Avg days to feedback</th><th class="num">Over 3 days</th><th class="num">Still waiting</th><th class="num">Longest wait</th></tr></thead><tbody id="k-rev-tbody"></tbody></table></div>
               <div class="kpi-src" id="k-rev-src"></div></div>
           </div>
-          <div class="card"><h3>Every role with a delay logged</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Hiring manager</th><th>Status</th><th class="num">Delay days</th><th>Reasons</th></tr></thead><tbody id="k-delay-tbody"></tbody></table></div></div>
+          <details class="card kx"><summary><span class="kx-t">Every role with a delay logged</span><span class="kx-s" id="k-delay-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Hiring manager</th><th>Status</th><th class="num">Delay days</th><th>Reasons</th></tr></thead><tbody id="k-delay-tbody"></tbody></table></div></details>
           <div class="kpi-miss" id="k-hm-miss"></div>
         </div>
 
@@ -1277,14 +1278,15 @@ function kDirN(r){const m=String(r.reason||'').match(/(\d+)\s*changes/i);return 
 function kStat(r){return r.status==='Paused'?'Paused':r.status;}
 
 function kRows(){
-  const dep=document.getElementById('kDept').value, pos=document.getElementById('kPos').value;
-  return gd().filter(r=>(dep==='All'||r.dept===dep)&&(pos==='All'||r.pos===pos));
+  const dep=document.getElementById('kDept').value, pos=document.getElementById('kPos').value, rec=document.getElementById('kRec').value;
+  return gd().filter(r=>(dep==='All'||r.dept===dep)&&(rec==='All'||r.recruiter===rec)&&(pos==='All'||r.pos===pos));
 }
 function kOpts(){
   const all=gd();
   setOpts('kDept','All departments',[...new Set(all.map(r=>r.dept).filter(Boolean))].sort());
-  const dep=document.getElementById('kDept').value;
-  setOpts('kPos','All positions',[...new Set(all.filter(r=>dep==='All'||r.dept===dep).map(r=>r.pos).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
+  setOpts('kRec','All recruiters',[...new Set(all.map(r=>r.recruiter).filter(r=>r&&r!=='Other'))].sort());
+  const dep=document.getElementById('kDept').value, rec=document.getElementById('kRec').value;
+  setOpts('kPos','All positions',[...new Set(all.filter(r=>(dep==='All'||r.dept===dep)&&(rec==='All'||r.recruiter===rec)).map(r=>r.pos).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
 }
 
 function renderKPI(){
@@ -1300,8 +1302,8 @@ function renderKPI(){
   const fast=cl.length?cl.reduce((a,b)=>b.tth<a.tth?b:a):null, slow=cl.length?cl.reduce((a,b)=>b.tth>a.tth?b:a):null;
   document.getElementById('k-tth-tiles').innerHTML=
     kTile('bl','Avg time to hire',kAvg(tv),'days · '+cl.length+' closed roles')+
-    kTile('tl','Median time to hire',kMed(tv),'days')+
-    kTile('gn','Closed within SLA',cl.length?Math.round(within/cl.length*100)+'%':'—',within+' of '+cl.length+' roles','ok')+
+    kTile('am','Avg days open',(()=>{const o=d.filter(r=>r.status==='Open').map(kOpenDays);return o.length?kAvg(o):null;})(),'open roles · open date to today')+
+    kTile('gn','Close rate',(()=>{const o=d.filter(r=>r.status==='Open').length;return (cl.length+o)?Math.round(cl.length/(cl.length+o)*100)+'%':null;})(),cl.length+' closed · '+d.filter(r=>r.status==='Open').length+' open','ok')+
     kTile('gn','Fastest',fast?fast.tth:null,fast?esc(fast.pos):'')+
     kTile('rd','Slowest',slow?slow.tth:null,slow?esc(slow.pos):'','warn');
   const byD={};cl.forEach(r=>{(byD[r.dept||'—']=byD[r.dept||'—']||[]).push(r.tth);});
@@ -1317,7 +1319,6 @@ function renderKPI(){
   const oldest=op.length?op.reduce((a,b)=>b.od>a.od?b:a):null;
   document.getElementById('k-open-tiles').innerHTML=
     kTile('bl','Roles not closed',op.length,'open right now')+
-    kTile('am','Avg days open',kAvg(op.map(r=>r.od)),'to today')+
     kTile('tl','Median days open',kMed(op.map(r=>r.od)),'to today')+
     kTile('rd','Over SLA',ov.length,op.length?Math.round(ov.length/op.length*100)+'% of open roles':'','warn')+
     kTile('rd','Oldest open role',oldest?oldest.od:null,oldest?esc(oldest.pos):'','warn');
@@ -1348,6 +1349,7 @@ function renderKPI(){
   document.getElementById('k-rev-tbody').innerHTML=Object.values(byR).sort((a,b)=>(b.done.length+b.open)-(a.done.length+a.open)).map(v=>{const av=v.done.length?+kAvg1(v.done):null,cls=av===null?'':av>7?'dr':av>3?'da':'dg';const over=v.done.filter(x=>x>3).length+v.open;return '<tr><td class="tdp">'+esc(v.k)+'</td><td class="num">'+(v.done.length+v.open)+'</td><td class="num">'+(av===null?'—':'<span class="dc '+cls+'">'+av+'</span>')+'</td><td class="num">'+over+'</td><td class="num">'+(v.open||'—')+'</td><td class="num">'+v.max.toFixed(1)+(v.maxOpen?' open':'')+'</td></tr>';}).join('')||'<tr><td colspan="6" style="text-align:center;padding:18px">No Slack review requests for these roles.</td></tr>';
   document.getElementById('k-rev-src').textContent='Days from the TA team sharing candidates in Slack to the first feedback, for the bottleneck roles, from the live funnel script (needs your access key). Offer approvals are left out of the average.';
   document.getElementById('k-delay-tbody').innerHTML=[...dl].sort((a,b)=>b.dd-a.dd).map(r=>'<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+esc(r.dept)+'</td><td>'+esc(r.hm)+'</td><td>'+kStat(r)+'</td><td class="num" style="font-weight:700">'+(r.dd||'—')+'</td><td>'+r.cats.join(' · ')+'</td></tr>').join('')||'<tr><td colspan="6" style="text-align:center;padding:18px">No delays logged for this filter.</td></tr>';
+  document.getElementById('k-delay-sum').textContent=dl.length?(dl.length+' roles · '+dl.reduce((s,r)=>s+r.dd,0)+' delay days'):'No delays logged';
   const allN=gd().length,logged=gd().filter(r=>kCats(r).length).length;
   document.getElementById('k-hm-miss').innerHTML='<b>Missing data.</b> The TA sheet has a delay or reason for '+logged+' of '+allN+' roles, so these counts are a floor. The number of direction changes is written for only one role (4 changes); the rest count as 1. Slack wait times cover the 4 bottleneck roles only. To make this complete, the TA sheet needs three number columns per role: feedback delay days, direction changes, and approval wait days.';
 
