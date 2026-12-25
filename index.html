@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>MoonTech TA Dashboard</title>
 <meta name="claude:search" content="Recruitment pipeline dashboard for a talent acquisition team. Shows pipeline health, recruiter capacity, bottlenecks and hiring funnel with charts and tables, from a snapshot of the tracking sheet. Dark theme, Chart.js. Also known as a TA or hiring dashboard.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <script>/* Chart.js 4.4.1 (MIT), inlined so the page needs no CDN */
 /*!
  * Chart.js v4.4.1
@@ -325,6 +325,296 @@ details.kx[open]>summary .kx-h{display:none}
 details.kx>.kpi-tbl{padding:0 18px 16px}
 body.light details.kx>summary .kx-s{color:#0f172a}
 @media(max-width:820px){details.kx>summary{flex-wrap:wrap}details.kx>summary .kx-s{margin-left:20px;text-align:left;width:100%}}
+
+/* ── UX pass 25 Dec: contrast, focus, numbers, KPI navigation ── */
+body:not(.light) .sb-sec{color:#7c8696}
+body:not(.light) .sb-sub,body:not(.light) .flt-lbl,body:not(.light) .dt-lbl,body:not(.light) .tb-meta,body:not(.light) .mc-sub,body:not(.light) .sec-lbl{color:#8b95a5}
+body:not(.light) .mc-lbl,body:not(.light) .kpi-h span,body:not(.light) .kpi-src,body:not(.light) details.kx>summary .kx-t,body:not(.light) details.kx>summary .kx-h,body:not(.light) .rsl,body:not(.light) .sr2,body:not(.light) .kpi-flt .fl-note,body:not(.light) .tbl th{color:#9aa4b2}
+.mc-lbl,.mc-sub,.flt-lbl,.sb-sec,.kpi-src,.rsl,details.kx>summary .kx-t{font-size:11px}
+.mc-val,.tc-val,.tbl td,.kpi-tbl td{font-variant-numeric:tabular-nums}
+.nav-item:focus-visible,.fsel:focus-visible,.fsel2:focus-visible,button:focus-visible,.kj a:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.main{scroll-behavior:smooth}
+#page-kpi .kpi-flt{position:sticky;top:57px;z-index:9;background:#0a0e1a;padding:10px 0 10px;margin:-10px 0 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+body.light #page-kpi .kpi-flt{background:#f4f6fa;border-bottom-color:rgba(15,23,42,.08)}
+.kj{display:flex;gap:6px;flex-wrap:wrap;width:100%;margin-top:2px}
+.kj a{font-size:11.5px;font-weight:600;color:#9aa4b2;text-decoration:none;padding:5px 11px;border:1px solid rgba(255,255,255,.1);border-radius:999px;white-space:nowrap}
+.kj a:hover{color:#4ade9a;border-color:rgba(74,222,154,.4)}
+.kj a b{color:#e8eaf0;font-weight:700;margin-left:4px}
+body.light .kj a{color:#475569;border-color:rgba(15,23,42,.15)}
+body.light .kj a b{color:#0f172a}
+body.light .kj a:hover{color:#15803d;border-color:#16a34a}
+.kpi-sec{scroll-margin-top:130px}
+.kpi-h h2{padding-left:10px;border-left:3px solid #4ade9a;line-height:1.1}
+body.light .kpi-h h2{border-left-color:#16a34a}
+.kpi-h.kpi-sub h2{font-size:13.5px;border-left-color:#a78bfa}
+.kpi-h{flex-wrap:wrap;row-gap:4px}
+#k-hm-miss{display:none!important}
+@media(max-width:820px){#page-kpi .kpi-flt{position:static;margin:0 0 14px}.kj{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}}
+
+/* ═══ Redesign v2 (25 Dec preview) ═══ */
+body{background:#070b14;background-image:radial-gradient(900px 500px at 0% -10%,rgba(45,212,191,.10),transparent 60%),radial-gradient(800px 500px at 100% -10%,rgba(99,102,241,.12),transparent 60%);background-attachment:fixed}
+.main,.topbar{background:transparent}
+.topbar{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,11,20,.72);padding:16px 32px}
+.tb-title{font-family:Manrope,Inter,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.content{padding:26px 32px 40px}
+.sidebar{background:rgba(10,14,26,.7);backdrop-filter:blur(14px);border-right:1px solid rgba(255,255,255,.06)}
+.sb-logo{width:34px;height:34px;border-radius:11px;box-shadow:0 6px 18px rgba(37,99,235,.35)}
+.sb-brand{font-family:Manrope,Inter,sans-serif;font-size:14.5px;font-weight:800}
+.nav{padding:12px 10px}
+.nav-item{padding:10px 12px;border-radius:12px;border:1px solid transparent;margin-bottom:4px}
+.nav-item.active{background:linear-gradient(135deg,#14b8a6,#2563eb);border-color:transparent;box-shadow:0 8px 20px rgba(37,99,235,.28)}
+.nav-item.active .nav-label{color:#fff}
+.nav-item.active .nav-icon svg{stroke:#fff}
+.fsel,.fsel2{border-radius:12px;padding:9px 12px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.09);color:#cbd5e1}
+/* cards */
+.card,.rc,.mc{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card{padding:20px 22px}
+.card h3{font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#e2e8f0;margin-bottom:16px}
+/* metric tiles */
+.metrics,.kpi-tiles{gap:14px}
+.mc{padding:18px 20px 16px;transition:transform .15s,border-color .15s}
+.mc:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.16)}
+.mc::before{top:18px;left:20px;right:auto;width:8px;height:8px;border-radius:50%;box-shadow:0 0 12px currentColor}
+.mc.bl::before{color:#60a5fa}.mc.rd::before{color:#f87171}.mc.gn::before{color:#4ade9a}.mc.am::before{color:#fbbf24}.mc.tl::before{color:#2dd4bf}.mc.pu::before{color:#a78bfa}
+.mc.bl{background:linear-gradient(160deg,rgba(96,165,250,.13),rgba(255,255,255,.015) 60%)}
+.mc.rd{background:linear-gradient(160deg,rgba(248,113,113,.13),rgba(255,255,255,.015) 60%)}
+.mc.gn{background:linear-gradient(160deg,rgba(74,222,154,.13),rgba(255,255,255,.015) 60%)}
+.mc.am{background:linear-gradient(160deg,rgba(251,191,36,.12),rgba(255,255,255,.015) 60%)}
+.mc.tl{background:linear-gradient(160deg,rgba(45,212,191,.12),rgba(255,255,255,.015) 60%)}
+.mc.pu{background:linear-gradient(160deg,rgba(167,139,250,.13),rgba(255,255,255,.015) 60%)}
+.mc-lbl{padding-left:16px;font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;color:#cbd5e1;margin-bottom:12px}
+.mc-val{font-family:Manrope,Inter,sans-serif;font-size:34px;font-weight:800;letter-spacing:-.02em}
+.mc-sub{font-size:11.5px;margin-top:8px}
+.tc{border-radius:18px;padding:18px 20px;background:linear-gradient(160deg,rgba(96,165,250,.14),rgba(255,255,255,.02))}
+.tc-val{font-family:Manrope,Inter,sans-serif;font-size:30px;font-weight:800}
+.tc-lbl{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
+/* section headings */
+.sec-lbl{font-family:Manrope,Inter,sans-serif;font-size:17px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:#f1f5f9;margin:8px 0 14px}
+.kpi-sec{margin-top:40px}
+.kpi-h{margin-bottom:16px}
+.kpi-h h2{font-family:Manrope,Inter,sans-serif;font-size:21px;font-weight:800;letter-spacing:-.01em;border-left:0;padding-left:0}
+.kpi-h.kpi-sub h2{font-size:16px}
+.kpi-h span{font-size:12px}
+.g2,.g3,.kpi-g2{gap:16px}
+/* tables */
+.tbl{border-collapse:separate;border-spacing:0}
+.tbl th{font-size:11px;letter-spacing:.03em;text-transform:none;font-weight:600;background:rgba(255,255,255,.035);padding:10px 12px;border-bottom:0}
+.tbl th:first-child{border-radius:10px 0 0 10px}.tbl th:last-child{border-radius:0 10px 10px 0}
+.tbl td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.05)}
+.tbl tr:hover td{background:rgba(45,212,191,.05)}
+.kpi-tbl .tbl th{background:#111a2b}
+.dc{border-radius:999px;padding:3px 10px}
+/* fold-away tables */
+details.kx{padding:0}
+details.kx>summary{padding:16px 22px}
+details.kx>summary .kx-t{font-size:13.5px;text-transform:none;letter-spacing:0;color:#e2e8f0}
+details.kx>summary .kx-s{font-size:13px}
+details.kx>summary .kx-h{background:rgba(255,255,255,.06);padding:4px 10px;border-radius:999px}
+/* KPI filter and jump bar */
+#page-kpi .kpi-flt{background:rgba(7,11,20,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);top:61px}
+.kj a{padding:7px 14px;background:rgba(255,255,255,.03)}
+.chip{border-radius:999px;padding:6px 14px}
+.chip.active{background:linear-gradient(135deg,rgba(20,184,166,.25),rgba(37,99,235,.25));border-color:rgba(45,212,191,.5);color:#ccfbf1}
+.kpi-miss{border-radius:12px}
+/* light mode */
+body.light{background:#f5f7fb;background-image:radial-gradient(900px 500px at 0% -10%,rgba(20,184,166,.10),transparent 60%),radial-gradient(800px 500px at 100% -10%,rgba(99,102,241,.10),transparent 60%)}
+body.light .topbar{background:rgba(245,247,251,.8)}
+body.light .sidebar{background:rgba(255,255,255,.75)}
+body.light .nav-item.active{background:linear-gradient(135deg,#0d9488,#2563eb);border-color:transparent}
+body.light .nav-item.active .nav-label{color:#fff}
+body.light .nav-item.active .nav-icon svg{stroke:#fff}
+body.light .card,body.light .rc,body.light .mc{background:#fff;border-color:rgba(15,23,42,.07);box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.06)}
+body.light .mc.bl{background:linear-gradient(160deg,rgba(37,99,235,.08),#fff 60%)}
+body.light .mc.rd{background:linear-gradient(160deg,rgba(220,38,38,.08),#fff 60%)}
+body.light .mc.gn{background:linear-gradient(160deg,rgba(22,163,74,.08),#fff 60%)}
+body.light .mc.am{background:linear-gradient(160deg,rgba(217,119,6,.09),#fff 60%)}
+body.light .mc.tl{background:linear-gradient(160deg,rgba(13,148,136,.08),#fff 60%)}
+body.light .mc.pu{background:linear-gradient(160deg,rgba(124,58,237,.08),#fff 60%)}
+body.light .mc-lbl,body.light .card h3,body.light details.kx>summary .kx-t{color:#334155}
+body.light .sec-lbl,body.light .kpi-h h2{color:#0f172a}
+body.light .tc{background:linear-gradient(160deg,rgba(37,99,235,.08),#fff)}
+body.light .tbl th{background:#f1f5f9}
+body.light .kpi-tbl .tbl th{background:#f1f5f9}
+body.light .tbl tr:hover td{background:rgba(13,148,136,.05)}
+body.light details.kx>summary .kx-h{background:#f1f5f9}
+body.light .fsel,body.light .fsel2{background:#fff}
+body.light #page-kpi .kpi-flt{background:rgba(245,247,251,.85)}
+body.light .kj a{background:#fff}
+body.light .chip.active{background:rgba(13,148,136,.1);border-color:#0d9488;color:#0f766e}
+@media(max-width:820px){.content{padding:18px 14px 30px}.mc-val{font-size:28px}.kpi-h h2{font-size:18px}}
+
+/* ═══ Redesign v3: hero panels, gradient charts, motion ═══ */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:26px 28px 24px;margin-bottom:22px;color:#fff;
+ background:radial-gradient(600px 260px at 10% 0%,rgba(45,212,191,.55),transparent 60%),radial-gradient(520px 300px at 90% 10%,rgba(139,92,246,.55),transparent 60%),linear-gradient(135deg,#0f766e 0%,#1d4ed8 55%,#6d28d9 100%);
+ box-shadow:0 20px 50px rgba(37,99,235,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.hero::after{content:'';position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)}
+.hero-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;position:relative;z-index:1}
+.hero-t{font-family:Manrope,Inter,sans-serif;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.hero-s{font-size:12.5px;color:rgba(255,255,255,.78)}
+.hero-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;z-index:1}
+.hs{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hs-l{font-size:12px;font-weight:600;color:rgba(255,255,255,.85)}
+.hs-v{font-family:Manrope,Inter,sans-serif;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:6px;font-variant-numeric:tabular-nums}
+.hs-v small{font-size:15px;font-weight:700;margin-left:3px;opacity:.8}
+.hs-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}
+.hs-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#a7f3d0,#fff);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.hs.warn .hs-v{color:#fecaca}
+.hs-n{font-size:11.5px;color:rgba(255,255,255,.82);margin-top:8px;line-height:1.35;min-height:16px}
+body.light .hero{box-shadow:0 18px 40px rgba(37,99,235,.22)}
+/* bigger value styling */
+body:not(.light) .mc-val{background:linear-gradient(180deg,#fff,#cbd5e1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body:not(.light) .mc-val.warn{background:linear-gradient(180deg,#fecaca,#f87171);-webkit-background-clip:text;background-clip:text}
+body:not(.light) .mc-val.ok{background:linear-gradient(180deg,#bbf7d0,#4ade9a);-webkit-background-clip:text;background-clip:text}
+.card:hover{border-color:rgba(45,212,191,.28);box-shadow:0 14px 36px rgba(0,0,0,.3),0 0 0 1px rgba(45,212,191,.08)}
+body.light .card:hover{border-color:rgba(13,148,136,.25);box-shadow:0 14px 34px rgba(15,23,42,.08)}
+/* entrance motion */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page.active .hero,.page.active .mc,.page.active .card{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.page.active .mc:nth-child(2){animation-delay:.04s}.page.active .mc:nth-child(3){animation-delay:.08s}.page.active .mc:nth-child(4){animation-delay:.12s}.page.active .mc:nth-child(5){animation-delay:.16s}.page.active .mc:nth-child(6){animation-delay:.2s}.page.active .mc:nth-child(7){animation-delay:.24s}
+@media(max-width:1000px){.hero-g{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.hero{padding:20px 18px;border-radius:20px}.hs-v{font-size:30px}.hero-t{font-size:20px}}
+#k-hm-miss{display:none!important}
+
+/* ═══ v5 polish: accents, icons, tables, drill-down, transitions ═══ */
+.mc{padding-top:20px}
+.mc::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;border-radius:18px 18px 0 0;background:var(--acc,linear-gradient(90deg,#2dd4bf,#60a5fa));opacity:.9}
+.mc.bl{--acc:linear-gradient(90deg,#60a5fa,#818cf8)}.mc.gn{--acc:linear-gradient(90deg,#34d399,#2dd4bf)}.mc.rd{--acc:linear-gradient(90deg,#f87171,#fb7185)}
+.mc.am{--acc:linear-gradient(90deg,#fbbf24,#fb923c)}.mc.pu{--acc:linear-gradient(90deg,#a78bfa,#e879f9)}.mc.tl{--acc:linear-gradient(90deg,#2dd4bf,#22d3ee)}
+.mc-ic{position:absolute;right:14px;top:16px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#94a3b8}
+.mc-ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mc.bl .mc-ic{color:#93c5fd;background:rgba(96,165,250,.12)}.mc.gn .mc-ic{color:#6ee7b7;background:rgba(52,211,153,.12)}.mc.rd .mc-ic{color:#fca5a5;background:rgba(248,113,113,.12)}
+.mc.am .mc-ic{color:#fcd34d;background:rgba(251,191,36,.12)}.mc.pu .mc-ic{color:#c4b5fd;background:rgba(167,139,250,.12)}.mc.tl .mc-ic{color:#5eead4;background:rgba(45,212,191,.12)}
+.mc-lbl{padding-right:38px}
+.mc:hover{transform:translateY(-3px)}
+body.light .mc-ic{background:rgba(15,23,42,.05)}
+body.light .mc.bl .mc-ic{color:#2563eb;background:rgba(37,99,235,.08)}body.light .mc.gn .mc-ic{color:#059669;background:rgba(5,150,105,.08)}body.light .mc.rd .mc-ic{color:#dc2626;background:rgba(220,38,38,.08)}
+body.light .mc.am .mc-ic{color:#d97706;background:rgba(217,119,6,.09)}body.light .mc.pu .mc-ic{color:#7c3aed;background:rgba(124,58,237,.08)}body.light .mc.tl .mc-ic{color:#0d9488;background:rgba(13,148,136,.08)}
+/* headings */
+.card h3{font-size:15px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.card h3::before{content:'';width:4px;height:16px;border-radius:4px;background:linear-gradient(180deg,#2dd4bf,#6366f1);flex:none}
+/* tables */
+.twrap{border-radius:14px;border:1px solid rgba(255,255,255,.06);overflow:auto;max-height:620px}
+.tbl thead th{position:sticky;top:0;z-index:2;background:#0f1626;backdrop-filter:blur(8px)}
+body.light .tbl thead th{background:#f1f5f9}
+.tbl tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+body.light .tbl tbody tr:nth-child(even) td{background:rgba(15,23,42,.018)}
+.tbl tbody tr{transition:background .12s}
+.tbl tbody tr:hover td{background:rgba(45,212,191,.07)!important}
+body.light .tbl tbody tr:hover td{background:rgba(13,148,136,.06)!important}
+.tbl.dd tbody tr{cursor:pointer}
+body.light .twrap{border-color:rgba(15,23,42,.07)}
+/* drill-down side panel */
+.dd-back{position:fixed;inset:0;background:rgba(2,6,23,.45);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.dd-back.on{opacity:1;pointer-events:auto}
+.dd-pan{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);z-index:81;background:#0d1424;border-left:1px solid rgba(255,255,255,.08);box-shadow:-20px 0 60px rgba(0,0,0,.4);transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.dd-pan.on{transform:none}
+.dd-hd{padding:22px 22px 16px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;gap:12px;align-items:flex-start}
+.dd-t{font-family:Manrope,Inter,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.25;flex:1}
+.dd-x{border:0;background:rgba(255,255,255,.07);color:inherit;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px}
+.dd-bd{padding:8px 22px 24px;overflow-y:auto}
+.dd-r{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:13px}
+.dd-r dt{color:#94a3b8;font-weight:500}.dd-r dd{margin:0;font-weight:600;word-break:break-word}
+body.light .dd-pan{background:#fff;border-left-color:rgba(15,23,42,.08);box-shadow:-20px 0 60px rgba(15,23,42,.15)}
+body.light .dd-hd,body.light .dd-r{border-color:rgba(15,23,42,.08)}body.light .dd-x{background:rgba(15,23,42,.06)}body.light .dd-r dt{color:#64748b}
+/* page change */
+@keyframes pagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page.active{animation:pagein .35s ease both}
+@media(prefers-reduced-motion:reduce){.page.active,.dd-pan,.dd-back,.mc{animation:none!important;transition:none!important}}
+
+/* ═══ Ask about this dashboard ═══ */
+.ask-fab{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;padding:12px 18px;border-radius:999px;font:600 13.5px Inter,sans-serif;color:#fff;
+ background:linear-gradient(135deg,#0d9488,#4f46e5);box-shadow:0 12px 30px rgba(79,70,229,.35)}
+.ask-fab svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask-fab:hover{transform:translateY(-2px)}
+.ask{position:fixed;right:22px;bottom:84px;z-index:72;width:min(400px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;border-radius:20px;overflow:hidden;
+ background:#0d1424;border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.ask.on{display:flex;animation:pagein .25s ease both}
+.ask-hd{padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(135deg,rgba(13,148,136,.18),rgba(79,70,229,.18))}
+.ask-hd b{font-family:Manrope,Inter,sans-serif;font-size:15px;flex:1}.ask-hd button{border:0;background:rgba(255,255,255,.08);color:inherit;width:30px;height:30px;border-radius:9px;cursor:pointer}
+.ask-log{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px}
+.am{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13.2px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.am.u{align-self:flex-end;background:linear-gradient(135deg,#0d9488,#4f46e5);color:#fff;border-bottom-right-radius:4px}
+.am.a{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-bottom-left-radius:4px}
+.ask-sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.ask-sug button{border:1px solid rgba(255,255,255,.12);background:transparent;color:inherit;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
+.ask-in{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.07)}
+.ask-in textarea{flex:1;resize:none;height:40px;max-height:110px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;padding:10px 12px;font:13px Inter,sans-serif}
+.ask-in button{border:0;border-radius:12px;padding:0 14px;font-weight:600;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0d9488,#4f46e5)}
+.ask-in button:disabled{opacity:.5;cursor:default}
+body.light .ask{background:#fff;border-color:rgba(15,23,42,.08);box-shadow:0 30px 70px rgba(15,23,42,.18)}
+body.light .ask-hd,body.light .ask-in{border-color:rgba(15,23,42,.08)}body.light .ask-hd button{background:rgba(15,23,42,.06)}
+body.light .am.a{background:#f1f5f9;border-color:rgba(15,23,42,.06)}body.light .ask-sug button{border-color:rgba(15,23,42,.14)}
+body.light .ask-in textarea{background:#f8fafc;border-color:rgba(15,23,42,.12)}
+@media(max-width:600px){.ask{right:8px;left:8px;width:auto;bottom:76px}.ask-fab{right:14px;bottom:14px}}
+
+/* QA fixes */
+#k-sc-tiles{grid-template-columns:repeat(4,1fr)}
+.mc-sub::first-letter{text-transform:uppercase}
+.mc{display:flex;flex-direction:column}.mc-sub{margin-top:auto;padding-top:6px}
+@media(max-width:1100px){.kpi-tiles:has(>.mc:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:820px){.metrics>.mc:last-child:nth-child(odd),.kpi-tiles>.mc:last-child:nth-child(odd),#mon-metrics>.mc:last-child:nth-child(odd){grid-column:span 2}}
+body.light .tbl td[style*="#9ca3af"],body.light .tbl td[style*="#6b7280"]{color:#475569!important}
+body.light .tbl td[style*="#4b5563"]{color:#64748b!important}
+.ask-fab{transition:transform .15s}
+body:has(.dd-pan.on) .ask-fab{opacity:0;pointer-events:none}
+
+/* ═══ PDF report ═══ */
+.pdf-hd{display:none;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 0 16px;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.pdf-hd b{font-family:Manrope,Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em;display:block}
+.pdf-hd span{font-size:12px;color:#94a3b8}
+.pdf-hd .r{text-align:right}
+body.light .pdf-hd{border-color:rgba(15,23,42,.1)}body.light .pdf-hd span{color:#64748b}
+body.pdf-mode .pdf-hd{display:flex}
+body.pdf-mode .ask-fab,body.pdf-mode .ask,body.pdf-mode .kj,body.pdf-mode .rz-hint,body.pdf-mode .dd-pan,body.pdf-mode .dd-back{display:none!important}
+body.pdf-mode *{animation:none!important;transition:none!important}
+body.pdf-mode .mc-val{-webkit-text-fill-color:currentColor!important;background:none!important;color:inherit}
+body.pdf-mode:not(.light) .mc-val{color:#f8fafc}body.pdf-mode:not(.light) .mc-val.warn{color:#f87171}body.pdf-mode:not(.light) .mc-val.ok{color:#4ade9a}
+body.pdf-mode #page-kpi .kpi-flt{position:static}
+.pdf-busy{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(2,6,23,.55);color:#fff;font:600 14px Inter,sans-serif}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sidebar,.topbar,.ask-fab,.ask,.kj,.rz-hint,.dd-pan,.dd-back,.sb-filters{display:none!important}
+ .main{margin:0!important;padding:0!important}.pdf-hd{display:flex}
+ .mc-val{-webkit-text-fill-color:currentColor!important;background:none!important}
+ .card,.mc,.kpi-sec,.metrics,.kpi-tiles,details.kx{break-inside:avoid;page-break-inside:avoid}
+ *{animation:none!important;transition:none!important}
+}
+
+/* One spacing scale: 16px between cards and rows, 20px card padding, on every page */
+.metrics,.kpi-tiles,.type-cards,.rec-cards,.g2,.g3,.kpi-g2,#mon-metrics,#bn-metrics,.page div[style*="display:grid"]{gap:16px!important}
+.metrics,.kpi-tiles,.type-cards,.rec-cards,.g2,.g3,.kpi-g2,#mon-metrics,#bn-metrics,.page>div[style*="display:grid"],.page>.card,.kpi-sec>.card,.kpi-sec>details.kx{margin-bottom:16px!important}
+.mc{padding:20px 20px 18px!important}
+.card,.rc{padding:20px 22px!important}
+.card h3{margin-bottom:14px}
+.kpi-h{margin-bottom:14px}
+.kpi-sec{margin-top:36px!important}
+.sec-lbl{margin:28px 0 12px}
+@media(max-width:820px){.metrics,.kpi-tiles,.type-cards,.rec-cards,.g2,.g3,.kpi-g2,#mon-metrics,#bn-metrics,.page div[style*="display:grid"]{gap:12px!important}
+ .metrics,.kpi-tiles,.type-cards,.rec-cards,.g2,.g3,.kpi-g2,#mon-metrics,#bn-metrics,.page>div[style*="display:grid"],.page>.card{margin-bottom:12px!important}
+ .mc{padding:16px 16px 14px!important}.card,.rc{padding:16px!important}}
+body:not(.light) .sec-lbl{color:#94a3b8}.sec-lbl{font-size:11px}
+
+/* explanations live behind an info icon */
+.kpi-h>span,.kpi-src,.rz-hint{display:none!important}
+.tip{position:relative;display:inline-grid;place-items:center;width:18px;height:18px;margin-left:8px;border-radius:50%;border:1px solid rgba(148,163,184,.45);background:transparent;color:#94a3b8;font:700 11px/1 Inter,sans-serif;cursor:help;vertical-align:middle;padding:0;flex:none}
+.tip:hover,.tip:focus-visible,.tip.open{color:#2dd4bf;border-color:#2dd4bf;outline:none}
+.tip-b{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);z-index:60;width:max-content;max-width:300px;padding:10px 12px;border-radius:10px;background:#0f172a;color:#e2e8f0;border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 30px rgba(0,0,0,.4);font:500 12px/1.5 Inter,sans-serif;text-align:left;white-space:normal;letter-spacing:0;text-transform:none;opacity:0;pointer-events:none;transition:opacity .12s}
+.tip:hover .tip-b,.tip:focus-visible .tip-b,.tip.open .tip-b{opacity:1}
+body.light .tip{border-color:rgba(100,116,139,.45);color:#64748b}
+body.light .tip-b{background:#fff;color:#1e293b;border-color:rgba(15,23,42,.12);box-shadow:0 12px 30px rgba(15,23,42,.15)}
+body.pdf-mode .tip{display:none!important}
+@media print{.tip{display:none!important}}
+/* reviewer table: full width so all six columns fit */
+.kpi-g2:has(#k-rev-tbody)>.card{min-width:0}.kpi-g2:has(#k-rev-tbody) .kpi-tbl{overflow-x:auto}.kpi-g2:has(#k-rev-tbody) .tbl th,.kpi-g2:has(#k-rev-tbody) .tbl td{padding-left:8px;padding-right:8px}
+.card:has(#k-rev-tbody) th{white-space:normal}
+#k-dept-table.rsz{min-width:0}
+#k-dept-table th.num{padding-right:16px}
+/* resizable columns on the KPI page tables */
+.tbl.rszk th{position:relative}
+.tbl.rszk.fixed{table-layout:fixed}
+body.light .th-rz::after{background:rgba(15,23,42,.15)}
 </style>
 </head>
 <body>
@@ -336,28 +626,28 @@ body.light details.kx>summary .kx-s{color:#0f172a}
   </div>
   <nav class="nav">
     <div class="sb-sec">Reports</div>
-    <div class="nav-item active" onclick="goPage('overview',this)">
+    <div class="nav-item active" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="goPage('overview',this)">
       <div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
       <span class="nav-label">Top Level</span>
     </div>
-    <div class="nav-item" id="nav-kpi" onclick="goPage('kpi',this)">
+    <div class="nav-item" id="nav-kpi" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="goPage('kpi',this)">
       <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
       <span class="nav-label">KPIs</span>
     </div>
-    <div class="nav-item" onclick="goPage('pipeline',this)">
+    <div class="nav-item" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="goPage('pipeline',this)">
       <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></div>
       <span class="nav-label">Pipeline Health</span>
       <span class="nav-badge" id="sla-badge">—</span>
     </div>
-    <div class="nav-item" id="nav-capacity" onclick="goPage('capacity',this)">
+    <div class="nav-item" id="nav-capacity" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="goPage('capacity',this)">
       <div class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><line x1="16" y1="11" x2="22" y2="11"/><line x1="19" y1="8" x2="19" y2="14"/></svg></div>
       <span class="nav-label">Team Capacity</span>
     </div>
-    <div class="nav-item" id="nav-monday" onclick="goPage('monday',this)">
+    <div class="nav-item" id="nav-monday" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="goPage('monday',this)">
       <div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
       <span class="nav-label">Monday Review</span>
     </div>
-    <div class="nav-item" id="nav-bottleneck" onclick="goPage('bottleneck',this)">
+    <div class="nav-item" id="nav-bottleneck" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="goPage('bottleneck',this)">
       <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 4h18M6 4v6l4 4v6M18 4v6l-4 4"/></svg></div>
       <span class="nav-label">Bottleneck</span>
       <span class="nav-badge" id="bn-badge">—</span>
@@ -375,6 +665,8 @@ body.light details.kx>summary .kx-s{color:#0f172a}
     <select class="fsel" id="gRecruiter" onchange="applyG()"><option value="All">All recruiters</option></select>
     <div class="flt-lbl">Department</div>
     <select class="fsel" id="gDept" onchange="applyG()"><option value="All">All departments</option></select>
+    <div class="flt-lbl">Position</div>
+    <select class="fsel" id="gPos" onchange="applyG()"><option value="All">All positions</option></select>
     <div class="flt-lbl">Date range</div>
     <select class="fsel" id="gDate" onchange="handleDateChange()">
       <option value="All">All time</option>
@@ -410,6 +702,7 @@ body.light details.kx>summary .kx-s{color:#0f172a}
       <button class="ref-btn theme-btn" id="themeBtn" onclick="toggleTheme()" title="Switch between dark and light mode">☀ Light</button>
       <button class="ref-btn" id="shareBtn" onclick="openShare()">🔗 Share</button>
       <button class="ref-btn" onclick="loadData()">↻ Refresh</button>
+      <button class="ref-btn" id="pdfBtn" onclick="makePdf()" title="Download this page as a PDF, with the current filters">⤓ PDF</button>
       <div class="live-dot" id="liveDot" style="animation:none;background:#9ca3af;box-shadow:none"></div><div class="live-lbl" id="liveLbl" style="color:#9ca3af">LOADING</div>
     </div>
   </div>
@@ -420,7 +713,7 @@ body.light details.kx>summary .kx-s{color:#0f172a}
     <div id="g-pages" style="display:none">
 
       <div class="page active" id="page-overview">
-        <div class="metrics" id="m-row"></div>
+                <div class="metrics" id="m-row"></div>
         <div class="type-cards" id="t-cards"></div>
         <div class="sec-lbl">Pipeline breakdown</div>
         <div class="g3">
@@ -432,13 +725,11 @@ body.light details.kx>summary .kx-s{color:#0f172a}
 
       <div class="page" id="page-kpi">
         <div class="kpi-flt">
-          <select class="fsel2" id="kDept" onchange="renderKPI()"><option value="All">All departments</option></select>
-          <select class="fsel2" id="kRec" onchange="renderKPI()"><option value="All">All recruiters</option></select>
-          <select class="fsel2" id="kPos" onchange="renderKPI()" style="min-width:220px"><option value="All">All positions</option></select>
           <span class="fl-note" id="kAsOf"></span>
+          <nav class="kj" aria-label="KPI sections"><a href="#ks-tth">Time to hire<b id="kj-tth"></b></a><a href="#ks-open">Open roles<b id="kj-open"></b></a><a href="#ks-delay">Delays<b id="kj-delay"></b></a><a href="#ks-prob">Probation<b id="kj-prob"></b></a></nav>
         </div>
-
-        <div class="kpi-sec">
+        
+        <div class="kpi-sec" id="ks-tth">
           <div class="kpi-h"><h2>Time to hire</h2><span>Closed roles · days from open date to close date</span></div>
           <div class="kpi-tiles" id="k-tth-tiles"></div>
           <div class="kpi-g2">
@@ -448,13 +739,13 @@ body.light details.kx>summary .kx-s{color:#0f172a}
           <details class="card kx"><summary><span class="kx-t">Time to hire by position</span><span class="kx-s" id="k-pos-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Recruiter</th><th>Opened</th><th>Closed</th><th class="num">Days to hire</th><th class="num">vs SLA</th></tr></thead><tbody id="k-pos-tbody"></tbody></table></div></details>
         </div>
 
-        <div class="kpi-sec">
+        <div class="kpi-sec" id="ks-open">
           <div class="kpi-h"><h2>Roles not closed yet</h2><span>Open roles · actual days open up to today</span></div>
           <div class="kpi-tiles" id="k-open-tiles" style="grid-template-columns:repeat(4,1fr)"></div>
           <details class="card kx"><summary><span class="kx-t">Days open to date, by role</span><span class="kx-s" id="k-open-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Recruiter</th><th>Hiring manager</th><th>Opened</th><th class="num">Days open</th><th class="num">SLA</th><th class="num">Over SLA</th></tr></thead><tbody id="k-open-tbody"></tbody></table></div></details>
         </div>
 
-        <div class="kpi-sec">
+        <div class="kpi-sec" id="ks-delay">
           <div class="kpi-h"><h2>Hiring manager delays</h2><span>Delay days and reasons logged in the TA sheet, plus Slack review waits</span></div>
           <div class="kpi-tiles" id="k-hm-tiles"></div>
           <div class="kpi-g2">
@@ -467,17 +758,25 @@ body.light details.kx>summary .kx-s{color:#0f172a}
               <div class="kpi-src" id="k-rev-src"></div></div>
           </div>
           <details class="card kx"><summary><span class="kx-t">Every role with a delay logged</span><span class="kx-s" id="k-delay-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Hiring manager</th><th>Status</th><th class="num">Delay days</th><th>Reasons</th></tr></thead><tbody id="k-delay-tbody"></tbody></table></div></details>
+          <div class="kpi-h kpi-sub" style="margin-top:18px"><h2>Delay causes checked in Slack</h2><span>Counts per role from the TA Master columns AJ to AL when filled, otherwise from the Slack check on 23 Dec</span></div>
+          <div class="kpi-tiles" id="k-sc-tiles"></div>
+          <div class="kpi-g2">
+            <div class="card"><h3>Times each cause held a role</h3><div class="cw" style="height:200px"><canvas id="cKCause"></canvas></div></div>
+            <div class="card"><h3>By cause</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Cause</th><th class="num">Roles</th><th class="num">Times</th><th class="num">Days lost measured</th></tr></thead><tbody id="k-sc-tbody"></tbody></table></div><div class="kpi-src">Days count only where Slack shows both the ask and the answer, or the ask is still open today. Direction changes have no days.</div></div>
+          </div>
+          <details class="card kx"><summary><span class="kx-t">Every role with a Slack-checked cause</span><span class="kx-s" id="k-sc-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Status</th><th class="num">Feedback</th><th class="num">Direction</th><th class="num">Approval</th><th class="num">Days lost</th><th>What held it</th></tr></thead><tbody id="k-sc-role"></tbody></table></div></details>
+          <details class="card kx"><summary><span class="kx-t">Where the TA sheet and Slack disagree</span><span class="kx-s" id="k-mm-sum"></span><span class="kx-h">Show list</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>TA sheet says</th><th>Slack shows</th></tr></thead><tbody id="k-mm-tbody"></tbody></table></div></details>
           <div class="kpi-miss" id="k-hm-miss"></div>
         </div>
 
-        <div class="kpi-sec">
+        <div class="kpi-sec" id="ks-prob">
           <div class="kpi-h"><h2>Probation outcomes</h2><span>Full-time hires only · probation 3 months in Cairo, 6 months in Dubai, Saudi and remote · no probation for fractional or part-time roles</span></div>
           <div class="kpi-flt">
             <div class="seg" id="kYear"><button type="button" data-y="2026" class="on">2026 hires</button><button type="button" data-y="2025">2025 hires</button><button type="button" data-y="All">Both years</button></div>
             
             <select class="fsel2" id="kCo" onchange="renderProbation()"><option value="All">All companies</option><option value="MoonTech">MoonTech</option><option value="ITCAN">ITCAN</option></select>
           </div>
-          <div class="kpi-tiles" id="k-prob-tiles" style="grid-template-columns:repeat(6,1fr)"></div>
+          <div class="kpi-tiles" id="k-prob-tiles" style="grid-template-columns:repeat(5,1fr)"></div>
           <div>
             <div class="card"><h3>Probation outcomes</h3><div class="cw" style="height:260px"><canvas id="cKProb"></canvas></div></div>
             
@@ -517,7 +816,7 @@ body.light details.kx>summary .kx-s{color:#0f172a}
           </div>
         </div>
         <div class="card"><h3>Pipeline health table</h3>
-          <div class="rz-hint">↔ Drag the edge of a column header to resize · double-click the edge to fit content · hover a cell to see full text</div>
+          <div class="rz-hint">↔ Drag a column edge to resize · double-click the edge to fit content · long text wraps to show in full</div>
           <div class="twrap"><table class="tbl rsz" id="p-table">
             <thead><tr><th style="width:36px">#</th><th style="width:210px">Position</th><th style="width:80px">Company</th><th style="width:85px">Recruiter</th><th style="width:190px">Stage</th><th style="width:110px">Last update</th><th style="width:75px">Days open</th><th style="width:52px">SLA</th><th style="width:75px">Over SLA</th><th style="width:200px">Weekly update</th><th style="width:90px">HM</th><th style="width:110px">Concern person</th><th style="width:90px">Role type</th><th style="width:95px">Budget AED</th><th style="width:110px">Category</th><th style="width:75px">Sourced</th><th style="width:90px">Shortlist</th><th style="width:110px">Action</th></tr></thead>
             <tbody id="p-tbody"></tbody>
@@ -609,6 +908,13 @@ body.light details.kx>summary .kx-s{color:#0f172a}
 <script>
 Chart.defaults.color='#6b7280';
 Chart.defaults.borderColor='rgba(255,255,255,0.05)';
+try{Chart.defaults.font.family="Inter, system-ui, sans-serif";Chart.defaults.font.size=11.5;
+Chart.defaults.elements.bar.borderRadius=8;Chart.defaults.elements.bar.borderSkipped=false;
+Chart.defaults.elements.arc.borderWidth=0;Chart.defaults.elements.line.tension=.35;Chart.defaults.elements.line.borderWidth=2.5;Chart.defaults.elements.point.radius=0;Chart.defaults.elements.point.hoverRadius=5;
+Chart.defaults.plugins.legend.labels.usePointStyle=true;Chart.defaults.plugins.legend.labels.pointStyle='circle';Chart.defaults.plugins.legend.labels.boxWidth=8;Chart.defaults.plugins.legend.labels.padding=14;
+Object.assign(Chart.defaults.plugins.tooltip,{backgroundColor:'rgba(15,23,42,.95)',titleColor:'#f8fafc',bodyColor:'#e2e8f0',borderColor:'rgba(255,255,255,.1)',borderWidth:1,padding:12,cornerRadius:12,boxPadding:6,usePointStyle:true});
+Chart.overrides.doughnut.cutout='72%';}catch(e){}
+
 
 /* Bottleneck funnel / HM-response data comes from a SEPARATE Apps Script web app.
    Paste its /exec URL here after deploying. Left blank = sample rows are shown, clearly labelled. */
@@ -625,7 +931,7 @@ const PART_TIME_RECRUITERS=['nour j'];
 const GG={grid:{color:'rgba(255,255,255,0.05)'},ticks:{font:{size:11},color:'#6b7280'}};
 const SNAPSHOT_ROWS=[]; /* public build: no built-in data, rows load only from the live sheet */;
 let RAW=[], CI={};
-let GF={company:'All',recruiter:'All',dept:'All',date:'All',dateFrom:'',dateTo:'',hm:'All'};
+let GF={company:'All',recruiter:'All',dept:'All',date:'All',dateFrom:'',dateTo:'',hm:'All',pos:'All'};
 /* ══ URL PARAMS / LOCK MODE ══ */
 const URLP=new URLSearchParams(location.search);
 const KEY=(URLP.get('key')||'').trim();
@@ -678,6 +984,7 @@ function baseFilter(r){
   if(GF.company!=='All'&&r.company!==GF.company) return false;
   if(GF.recruiter!=='All'&&r.recruiter!==GF.recruiter) return false;
   if(GF.dept!=='All'&&r.dept!==GF.dept) return false;
+  if(GF.pos&&GF.pos!=='All'&&r.pos!==GF.pos) return false;
   if(GF.hm!=='All'&&!String(r.hm||'').toLowerCase().includes(GF.hm.toLowerCase())) return false;
   return true;
 }
@@ -712,6 +1019,62 @@ function pd(){
 }
 
 /* ══ PARSE ROW ══ */
+const SLACK_CAUSES=[{"k": "influencer campaign executive|2025-09-08", "f": 0, "d": 1, "a": 0, "ev": [["Direction change", null]]}, {"k": "data/solution architect|2026-02-25", "f": 1, "d": 2, "a": 1, "ev": [["Direction change", null], ["Direction change", null], ["Feedback delay", null], ["Approval delay", null]]}, {"k": "director of product management|2026-02-10", "f": 5, "d": 4, "a": 0, "ev": [["Feedback delay", null], ["Direction change", null], ["Direction change", null], ["Direction change", null], ["Direction change", null]]}, {"k": "business development manager|2025-12-17|mansour", "f": 1, "d": 2, "a": 0, "ev": [["Feedback delay", null], ["Direction change", null], ["Direction change", null]]}, {"k": "marketing & communications specialist|2026-03-02", "f": 0, "d": 2, "a": 1, "ev": [["Approval delay", null], ["Direction change", null], ["Direction change", null]]}, {"k": "growth & crm specialist|2026-01-27", "f": 0, "d": 0, "a": 2, "ev": [["Approval delay", 6], ["Approval delay", null]]}, {"k": "sr. crm specilaist|2026-06-26", "f": 2, "d": 0, "a": 2, "ev": [["Approval delay", null], ["Approval delay", null], ["Feedback delay", null], ["Feedback delay", null]]}, {"k": "business development specialist|2026-05-04", "f": 1, "d": 0, "a": 0, "ev": [["Feedback delay", 67]]}, {"k": "customer success manager|2026-03-10", "f": 0, "d": 0, "a": 1, "ev": [["Approval delay", 45]]}, {"k": "customer success manager|2026-04-06", "f": 4, "d": 1, "a": 0, "ev": [["Direction change", null], ["Feedback delay", null], ["Feedback delay", null], ["Feedback delay", null], ["Feedback delay", 27]]}, {"k": "customer success manager|2026-10-25", "f": 1, "d": 0, "a": 0, "ev": [["Feedback delay", 14]]}, {"k": "graphic content  designer|2026-06-08", "f": 0, "d": 2, "a": 0, "ev": [["Direction change", null], ["Direction change", null]]}, {"k": "data engineer|2026-08-19", "f": 1, "d": 1, "a": 1, "ev": [["Feedback delay", null], ["Approval delay", 25], ["Direction change", null]]}, {"k": "product data analyst +4y|2026-08-10", "f": 0, "d": 1, "a": 1, "ev": [["Approval delay", 12], ["Direction change", null]]}, {"k": "business development executive|2026-09-07", "f": 1, "d": 0, "a": 0, "ev": [["Feedback delay", 28]]}, {"k": "ai engineer|2026-11-13", "f": 0, "d": 1, "a": 0, "ev": [["Direction change", null]]}, {"k": "ai engineer|2026-11-13", "f": 0, "d": 1, "a": 0, "ev": [["Direction change", null]]}];
+const SLACK_MISMATCH=[["sr. crm specilaist|2026-06-26", "Feedback delay, 15 days", "Also 2 approval waits: the replacement ticket and an offer over budget. The first pick took another offer."], ["data engineer|2026-08-19", "Delay in offering (budget)", "Budget approval waited 25 days, then the role was paused on 28 Sep because the hiring direction changed."], ["product data analyst +4y|2026-08-10", "Delay in offering (budget)", "Offer held 12 days for budget, then paused on 28 Sep because the hiring direction changed."], ["customer success manager|2026-04-06", "24 days: direction, feedback, quality, salary", "Review waits through Aug to Dec; the final review has been open since 25 Nov (27 days so far)."], ["customer success manager|2026-03-10", "35 days: pending budget approval", "The offer approval waited 45 days, 11 Aug to 25 Sep."], ["business development specialist|2026-05-04", "No delay logged", "A leader review waited 67 days, 1 Jun to 7 Aug."], ["marketing & communications specialist|2026-03-02", "No delay logged", "A special budget approval and 2 changes of contract type."], ["business development manager|2025-12-17|mansour", "Direction change only", "Also a request to make it fractional and a late shortlist review."], ["data/solution architect|2026-02-25", "No budget approval", "Also 2 direction changes: fractional, then a 2-in-1 architect and engineer role."], ["ai engineer|2026-11-13", "No delay logged", "Job description changed on 30 Nov to add engineering skills."]];
+function causeText(e){return '<b>'+esc(e[0])+'</b>'+(e[1]?' · '+e[1]+' days':'');}
+const CAUSE_DAYS_IX=1;
+
+/* Slack-checked delay causes (23 Dec). Sheet columns AJ-AL win when filled. */
+
+function kjFill(){const T=id=>{const e=document.getElementById(id);return e?e.textContent:'';};
+ const g=(id,re)=>{const m=T(id).match(re);return m?m[1]:'';};
+ const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v?' '+v:'';};
+ set('kj-tth',g('k-pos-sum',/avg (\d+) days/)?g('k-pos-sum',/avg (\d+) days/)+'d':'');
+ set('kj-open',g('k-open-sum',/^(\d+) roles/));
+ set('kj-delay',g('k-sc-sum',/^(\d+) roles/));
+ const pt=document.getElementById('k-prob-tiles');const pv=pt?[...pt.querySelectorAll('.mc-val')].map(e=>e.textContent.trim()).find(t=>/%$/.test(t)):'';set('kj-prob',pv||'');}
+
+/* hero insights: worked out from the same rows the page shows */
+function heroCalc(d,pid){const t=kToday(),D=86400000,set=(id,v,n)=>{const e=document.getElementById('h-'+pid+'-'+id);if(e)e.innerHTML=v;const m=document.getElementById('h-'+pid+'-'+id+'-n');if(m)m.textContent=n||'';};
+ const op=d.filter(r=>r.status==='Open').map(r=>({...r,od:kOpenDays(r)}));
+ const due=op.filter(r=>r.sla-r.od>=0&&r.sla-r.od<=7).sort((a,b)=>(a.sla-a.od)-(b.sla-b.od));
+ set('due',due.length,due.length?due.slice(0,2).map(r=>r.pos+' in '+(r.sla-r.od)+'d').join(' · ')+(due.length>2?' · +'+(due.length-2):''):'No open role is about to pass its SLA');
+ const cl=d.filter(r=>r.status==='Closed'&&kDate(r.closedDate));const ago=r=>(t-kDate(r.closedDate))/D;
+ const c30=cl.filter(r=>ago(r)>=0&&ago(r)<30).length,p30=cl.filter(r=>ago(r)>=30&&ago(r)<60).length;
+ set('c30',c30,(c30>p30?'▲ ':c30<p30?'▼ ':'')+p30+' in the 30 days before');
+ const tt=r=>kTth(r);const a90=cl.filter(r=>ago(r)>=0&&ago(r)<90&&tt(r)!==null).map(tt),b90=cl.filter(r=>ago(r)>=90&&ago(r)<180&&tt(r)!==null).map(tt);
+ const av=x=>x.length?Math.round(x.reduce((s,v)=>s+v,0)/x.length):null;const A=av(a90),B=av(b90);
+ set('tth',A===null?'—':A,A===null?'No roles closed in the last 90 days':(B===null?'days · '+a90.length+' roles closed':'days · '+(A<B?'▼ '+(B-A)+' days faster':A>B?'▲ '+(A-B)+' days slower':'Same')+' than the 90 days before'));
+ let lost=0,roles=0;if(typeof SLACK_CAUSES!=='undefined')d.forEach(r=>{const s=kSlackFor(r,SLACK_CAUSES);if(s){const x=s.ev.reduce((u,e)=>u+(+e[CAUSE_DAYS_IX]||0),0);if(x){lost+=x;roles++;}}});
+ set('lost',lost||'—',lost?'measured on '+roles+' roles from Slack':'No dated delays for this filter');}
+function heroFill(){try{heroCalc(gd(),'ov')}catch(e){}try{heroCalc(kRows(),'kpi')}catch(e){}}
+(function(){const go=()=>{try{heroFill()}catch(e){}};const ob=new MutationObserver(go);
+ const start=()=>{['m-row','k-tth-tiles'].forEach(id=>{const e=document.getElementById(id);if(e)ob.observe(e,{childList:true});});go();};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
+/* gradient fills for bar and doughnut charts */
+try{Chart.register({id:'gradFill',beforeDatasetsDraw(c){const t=c.config.type;if(t!=='bar'&&t!=='doughnut'&&t!=='pie')return;const ctx=c.ctx,a=c.chartArea;if(!a)return;
+ c.data.datasets.forEach(ds=>{if(ds._gf)return;const src=Array.isArray(ds.backgroundColor)?ds.backgroundColor:[ds.backgroundColor];if(!src.every(x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x)))return;
+  const hz=c.options.indexAxis==='y';const mk=col=>{const g=hz?ctx.createLinearGradient(a.left,0,a.right,0):ctx.createLinearGradient(0,a.bottom,0,a.top);g.addColorStop(0,col+'99');g.addColorStop(1,col);return g;};
+  ds.backgroundColor=Array.isArray(ds.backgroundColor)?src.map(mk):mk(src[0]);ds._gf=1;});}});}catch(e){}
+function kKey(r){return String(r.pos||'').trim().toLowerCase();}
+function kSlackFor(r,list){const p=kKey(r),od=new Date(String(r.openDate).slice(0,10));return list.find(x=>{const [kp,kd,kh]=x.k.split('|');return kp===p&&Math.abs(new Date(kd)-od)<=1.5*86400000&&(!kh||kh===String(r.hm||'').trim().toLowerCase());});}
+function kNum(v){v=String(v??'').replace(/[^0-9.\-]/g,'').trim();return v===''||isNaN(+v)?null:+v;}
+function renderCauses(d){
+  const rows=d.map(r=>{const s=kSlackFor(r,SLACK_CAUSES);const sh=[r.fbN,r.dirN,r.apN].some(v=>v!==null);
+    const f=sh?(r.fbN||0):(s?s.f:0),dd=sh?(r.dirN||0):(s?s.d:0),a=sh?(r.apN||0):(s?s.a:0);
+    const ev=s?s.ev:[];const lost=ev.reduce((t,e)=>t+(+e[CAUSE_DAYS_IX]||0),0);
+    return{...r,f,dd2:dd,a,ev,lost,src:sh?'sheet':'slack'};}).filter(r=>r.f||r.dd2||r.a);
+  const sumC=(c,ix)=>rows.reduce((t,r)=>t+r.ev.filter(e=>e[0]===c).reduce((u,e)=>u+(+e[ix]||0),0),0);
+  const C=[['Feedback delay','f','am'],['Direction change','dd2','pu'],['Approval delay','a','rd']].map(([c,k,col])=>({c,col,roles:rows.filter(r=>r[k]>0).length,times:rows.reduce((t,r)=>t+r[k],0),days:sumC(c,CAUSE_DAYS_IX),dn:rows.reduce((t,r)=>t+r.ev.filter(e=>e[0]===c&&+e[CAUSE_DAYS_IX]>0).length,0)}));
+  document.getElementById('k-sc-tiles').innerHTML=C.map(x=>kTile(x.col,x.c+'s',x.times,'across '+x.roles+' roles'+(x.days?' · '+x.days+' days lost on the '+x.dn+' with dates':''))).join('')+kTile('bl','Days lost, measured',rows.reduce((t,r)=>t+r.lost,0),rows.length+' roles with a cause');
+  document.getElementById('k-sc-tbody').innerHTML=C.map(x=>'<tr><td class="tdp">'+x.c+'</td><td class="num">'+x.roles+'</td><td class="num" style="font-weight:700">'+x.times+'</td><td class="num">'+(x.days||'—')+'</td></tr>').join('');
+  mk('cKCause',{type:'bar',data:{labels:C.map(x=>x.c),datasets:[{label:'Times',data:C.map(x=>x.times),backgroundColor:['#fbbf24','#a78bfa','#f87171'],borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' times · '+C[c.dataIndex].roles+' roles'+(C[c.dataIndex].days?' · '+C[c.dataIndex].days+' days lost':'')}}},scales:{x:{grid:GG.grid,ticks:{...GG.ticks,precision:0}},y:{grid:{display:false},ticks:GG.ticks}}}});
+  document.getElementById('k-sc-role').innerHTML=[...rows].sort((a,b)=>b.lost-a.lost||(b.f+b.dd2+b.a)-(a.f+a.dd2+a.a)).map(r=>'<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+kStat(r)+'</td><td class="num">'+(r.f||'—')+'</td><td class="num">'+(r.dd2||'—')+'</td><td class="num">'+(r.a||'—')+'</td><td class="num" style="font-weight:700">'+(r.lost||'—')+'</td><td style="font-size:11.5px">'+(r.ev.length?r.ev.map(causeText).join('<br>'):'From the TA sheet')+'</td></tr>').join('')||'<tr><td colspan="7" style="text-align:center;padding:18px">No causes for this filter.</td></tr>';
+  document.getElementById('k-sc-sum').textContent=rows.length?(rows.length+' roles · '+rows.reduce((t,r)=>t+r.lost,0)+' days lost measured'):'None for this filter';
+  const mm=SLACK_MISMATCH.filter(m=>d.some(r=>kSlackFor(r,[{k:m[0]}])));
+  document.getElementById('k-mm-tbody').innerHTML=mm.map(m=>{const r=d.find(r=>kSlackFor(r,[{k:m[0]}]));return '<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+esc(m[1])+'</td><td>'+esc(m[2])+'</td></tr>';}).join('')||'<tr><td colspan="3" style="text-align:center;padding:18px">No differences for this filter.</td></tr>';
+  document.getElementById('k-mm-sum').textContent=mm.length+' roles';
+}
 function parseRow(r){
   // Flexible header lookup: trims + lowercases keys so 'STAGE', ' Role Status', etc. all match
   const _keys={};
@@ -755,7 +1118,7 @@ function parseRow(r){
   return{
     pos:String(r.Position||'').trim(),
     company:(function(c){c=String(c||'').trim();return /^moon/i.test(c)?'MoonTech':/^itcan/i.test(c)?'ITCAN':c;})(r.Company),
-    dept:String(r.Department||'').trim(),
+    dept:(d=>/^(pam|csm)$/i.test(d)?'Customer Success':d)(String(r.Department||'').trim()),
     recruiter,status,roleType,priority,
     posType:String(r.Position_Type||'').trim(),
     days,sla,
@@ -779,6 +1142,7 @@ function parseRow(r){
     sourced:String(F('Sourced')||F('Sourced number')||F('Sourced Number')||F('Sourced #')||F('No of Sourced')||F('Number Sourced')||F('Candidates Sourced')||'').trim(),
     delay:String(F('Delay')||'').trim(),
     reason:String(F('Reason')||'').trim(),
+    fbN:kNum(F('Feedback delays')),dirN:kNum(F('Direction changes')),apN:kNum(F('Approval delays')),
     budget:parseInt(String(r.Budget_AED||'').replace(/[^0-9]/g,''))||0,
     cat:String(r['Budget category']||r.Budget_category||'').trim(),
     hm:String(r.Hiring_Manager||'').trim(),
@@ -839,6 +1203,7 @@ async function loadData(quiet){
     setOpts('gRecruiter','All recruiters',recs);
     const depts=[...new Set(RAW.map(r=>r.dept).filter(d=>d))].sort();
     setOpts('gDept','All departments',depts);
+    setOpts('gPos','All positions',[...new Set(RAW.map(r=>r.pos).filter(Boolean))].sort());
     const cats=[...new Set(RAW.map(r=>r.cat).filter(c=>c))].sort();
     setOpts('pCat','All budget categories',cats);
     setOpts('pHM','All hiring managers',[...new Set(RAW.map(r=>r.hm).filter(Boolean))].sort());
@@ -868,17 +1233,145 @@ function applyG(){
   GF.company=document.getElementById('gCompany').value;
   GF.recruiter=document.getElementById('gRecruiter').value;
   GF.dept=document.getElementById('gDept').value;
+  GF.pos=document.getElementById('gPos').value;
   GF.date=document.getElementById('gDate').value;
   GF.dateFrom=document.getElementById('gDateFrom').value||'';
   GF.dateTo=document.getElementById('gDateTo').value||'';
   renderAll();
 }
 
+
+/* v5: card icons, chart polish, table drill-down (display only; no number changes) */
+(function(){
+const I={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',check:'<path d="M20 6 9 17l-5-5"/>',alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',pause:'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
+ up:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',down:'<path d="M3 7l6 6 4-4 8 8"/><path d="M14 17h7v-7"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',chat:'<path d="M21 12a8 8 0 0 1-12 7l-6 2 2-5a8 8 0 1 1 16-4z"/>',pct:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>'};
+const pick=l=>{l=l.toLowerCase();if(/sla|delay|late|over/.test(l))return'alert';if(/pause|hold/.test(l))return'pause';if(/rate|%|completion/.test(l))return'pct';if(/fastest/.test(l))return'bolt';if(/slowest|oldest/.test(l))return'down';
+ if(/closed|completed|hire|hires/.test(l)&&!/time/.test(l))return'check';if(/day|time|avg/.test(l))return'clock';if(/feedback|direction|approval|slack/.test(l))return'chat';if(/still|probation|recruit|candidate/.test(l))return'user';if(/opened|total/.test(l))return'layers';return'brief';};
+function icons(){document.querySelectorAll('.mc').forEach(m=>{if(m.querySelector('.mc-ic'))return;const l=m.querySelector('.mc-lbl');if(!l)return;const d=document.createElement('div');d.className='mc-ic';d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 24 24">'+I[pick(l.textContent)]+'</svg>';m.appendChild(d);});}
+/* drill-down */
+const back=document.createElement('div');back.className='dd-back';const pan=document.createElement('aside');pan.className='dd-pan';pan.setAttribute('role','dialog');pan.setAttribute('aria-label','Role details');
+pan.innerHTML='<div class="dd-hd"><div class="dd-t"></div><button class="dd-x" aria-label="Close">✕</button></div><div class="dd-bd"><dl></dl></div>';
+const close=()=>{back.classList.remove('on');pan.classList.remove('on');};back.onclick=close;
+function openRow(tr){const tb=tr.closest('table');const hs=[...tb.querySelectorAll('thead th')].map(h=>h.textContent.trim());const cs=[...tr.children];if(cs.length<3)return;
+ let ti=hs.findIndex(h=>/position|role/i.test(h));if(ti<0)ti=0;pan.querySelector('.dd-t').textContent=(cs[ti]||cs[0]).textContent.trim();
+ pan.querySelector('dl').innerHTML=cs.map((c,i)=>{const h=hs[i]||'';const v=(c.getAttribute('title')||c.textContent).trim();if(!h||h==='#'||i===ti||!v)return'';return'<div class="dd-r"><dt>'+esc(h)+'</dt><dd>'+esc(v)+'</dd></div>';}).join('');
+ back.classList.add('on');pan.classList.add('on');pan.querySelector('.dd-x').focus();}
+document.addEventListener('click',e=>{const tr=e.target.closest('.tbl.dd tbody tr');if(tr&&!e.target.closest('a,button,select,input,summary'))openRow(tr);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+function marks(){document.querySelectorAll('.tbl').forEach(t=>{if(t.classList.contains('bnl'))return;const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent);if(hs.some(h=>/position|role/i.test(h)))t.classList.add('dd');});}
+const go=()=>{try{icons();marks();}catch(e){}};
+const start=()=>{document.body.appendChild(back);document.body.appendChild(pan);pan.querySelector('.dd-x').onclick=close;go();new MutationObserver(go).observe(document.querySelector('.content')||document.body,{childList:true,subtree:true});};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+/* chart polish: calmer grids, no grid on the category axis, soft fill under lines */
+function chartPolish(cfg){try{const o=cfg.options=cfg.options||{};const t=cfg.type;if(t==='doughnut'||t==='pie')return cfg;const hz=o.indexAxis==='y';o.scales=o.scales||{};
+ ['x','y'].forEach(ax=>{const sc=o.scales[ax]=o.scales[ax]||{};const cat=(ax==='x')!==hz;sc.grid=Object.assign({},sc.grid||{});if(cat){sc.grid.display=false;}else{sc.grid.drawTicks=false;sc.grid.color=document.body.classList.contains('light')?'rgba(15,23,42,.06)':'rgba(255,255,255,.05)';}
+  sc.border=Object.assign({display:false},sc.border||{});sc.ticks=Object.assign({padding:8},sc.ticks||{});});
+ if(t==='line')(cfg.data.datasets||[]).forEach(ds=>{const col=ds.borderColor;if(typeof col==='string'&&/^#[0-9a-f]{6}$/i.test(col)&&!ds._lf){ds._lf=1;ds.fill=ds.fill===undefined?'origin':ds.fill;
+  ds.backgroundColor=c=>{const a=c.chart.chartArea;if(!a)return col+'22';const g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,col+'55');g.addColorStop(1,col+'00');return g;};ds.pointBackgroundColor=col;}});
+ }catch(e){}return cfg;}
+
+/* Ask about this dashboard: answers come from Claude, using only this page's data and definitions */
+(function(){
+const DEFS=`Metric definitions on this dashboard (all follow the left-side filters: company, recruiter, department, position, date range):
+- Close rate = closed roles ÷ (closed + open roles) in the filter. Paused / on hold roles are left out of both sides.
+- Avg time to hire = average Days_Open of closed roles; for a closed role the sheet counts days from Open_Date to Closed_Date.
+- Avg days open = average days open of roles still open, counted from Open_Date to today (on the backup copy, the sheet's own day counts).
+- Fastest / Slowest = the closed role with the fewest / most days from open to close.
+- Over SLA = open roles whose days open are more than their SLA_Days. Roles over SLA on the overview counts roles past their SLA.
+- Oldest open role = the open role with the most days open.
+- A delay only counts once a role has passed its SLA.
+- Feedback delays (sheet column AJ) = times a hiring manager or leader left a candidate review unanswered over 3 days or had to be chased, read from the role's Slack channels.
+- Direction changes (AK) = times the role's scope, level, location or type was changed after it opened.
+- Approval delays (AL) = times a final, leader or budget approval was waited on.
+- Days lost, measured = days only for waits where Slack shows both the ask date and the answer date (feedback 136 + approval 88 = 224 in the full view). Waits without clear dates add no days.
+- Delay (AC) = days the sheet logs as delay; Reason (AD) = the reason typed in the sheet.
+- Probation: Cairo 3 months; Dubai, Saudi and full-time remote 6 months; fractional and part-time roles have no probation. Completion rate = completed ÷ (completed + did not complete); people still in probation are left out.`;
+const fab=document.createElement('button');fab.className='ask-fab';fab.setAttribute('aria-label','Ask about this dashboard');
+fab.innerHTML='<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-6 2 2-5a8 8 0 1 1 16-4z"/></svg>Ask';
+const box=document.createElement('section');box.className='ask';box.setAttribute('aria-label','Ask about this dashboard');
+box.innerHTML='<div class="ask-hd"><b>Ask about this dashboard</b><button aria-label="Close">✕</button></div><div class="ask-log" aria-live="polite"></div><div class="ask-sug"></div><div class="ask-in"><textarea placeholder="Ask how a number is worked out, or about a role…" aria-label="Your question"></textarea><button>Send</button></div>';
+const log=box.querySelector('.ask-log'),ta=box.querySelector('textarea'),send=box.querySelector('.ask-in button'),sug=box.querySelector('.ask-sug');
+const add=(t,c)=>{const d=document.createElement('div');d.className='am '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;};
+const hist=[];let sample=null,ready=false;
+['How is the close rate worked out?','What was the main delay in the Customer Success Manager role?','Which open roles are furthest over SLA?'].forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>{ta.value=q;ask();};sug.appendChild(b);});
+const filt=()=>{const v=id=>{const e=document.getElementById(id);return e?e.options[e.selectedIndex].text:'';};return{company:v('gCompany'),recruiter:v('gRecruiter'),department:v('gDept'),position:v('gPos'),date_range:v('gDate'),data:DATA_LIVE?'live TA Master sheet':'backup copy of TA Master'};};
+const tiles=()=>{const out=[];document.querySelectorAll('.page').forEach(pg=>{const h=(pg.id||'').replace('page-','');pg.querySelectorAll('.mc').forEach(m=>{const l=m.querySelector('.mc-lbl'),v=m.querySelector('.mc-val'),s=m.querySelector('.mc-sub');if(l&&v)out.push({page:h,label:l.textContent.trim(),value:v.textContent.trim(),note:s?s.textContent.trim():''});});});return out;};
+const row=r=>{const sc=(typeof SLACK_CAUSES!=='undefined')?kSlackFor(r,SLACK_CAUSES):null;return{position:r.pos,company:r.company,department:r.dept,status:r.status,role_type:r.roleType,recruiter:r.recruiter,hiring_manager:r.hm,open_date:r.openDate,closed_date:r.closedDate,
+ days_open:r.days,sla_days:r.sla,days_over_sla:r.daysOver,stage:r.stage,last_update:r.lastUpdate,weekly_update:r.weeklyUpdate,sheet_delay_days:r.delay,sheet_reason:r.reason,feedback_delays:r.fbN,direction_changes:r.dirN,approval_delays:r.apN,
+ slack_delay_events:sc?sc.ev.map(e=>({type:e[0],when:e[1],days:e[2],what:e[3],who:e[4]})):[]};};
+const TOOLS=[
+ {name:'dashboard_numbers',description:'Every card shown on the dashboard right now (page, label, value, note) and the current filters.',inputSchema:{type:'object',properties:{}},execute:()=>({filters:filt(),cards:tiles()})},
+ {name:'find_roles',description:'Roles in the current filter whose position contains the text (case-insensitive). Empty text returns all. Optional status Open, Closed or Paused. Returns dates, SLA, delays and Slack delay evidence.',
+  inputSchema:{type:'object',properties:{text:{type:'string'},status:{type:'string'}},required:['text']},
+  execute:({text,status})=>{const q=String(text||'').toLowerCase().trim();let d=gd().filter(r=>!q||r.pos.toLowerCase().includes(q));if(status)d=d.filter(r=>r.status.toLowerCase()===String(status).toLowerCase());return{count:d.length,roles:d.slice(0,25).map(row),cut:d.length>25};}},
+ {name:'open_roles_by_sla',description:'Open roles in the current filter, most days over SLA first.',inputSchema:{type:'object',properties:{}},execute:()=>gd().filter(r=>r.status==='Open').sort((a,b)=>b.daysOver-a.daysOver).slice(0,20).map(r=>({position:r.pos,department:r.dept,days_open:r.days,sla_days:r.sla,days_over_sla:r.daysOver,stage:r.stage}))}];
+const SYS='You answer questions about the MoonTech TA Dashboard for the Head of Talent Operations. Use only the tools and the definitions below; never guess a number. If the data does not hold the answer, say so plainly. Answer in 1 to 4 short sentences or a few short lines, plain text, no markdown headings. Give numbers exactly as the tools return them. When you explain a calculation, show it with the actual figures (for example 60 closed ÷ (60 + 14 open) = 81%).\n\n'+DEFS;
+function localAns(q){const w=q.toLowerCase().split(/[^a-z0-9%]+/).filter(x=>x.length>2&&!['the','how','what','is','does','this','calculated','worked','work','out','mean','means','number','show','shows','why','are','and','for'].includes(x));
+ const L=DEFS.split('\n').filter(l=>l.startsWith('- '));let best=null,bs=0;L.forEach(l=>{const t=l.toLowerCase();const sc=w.filter(x=>t.includes(x)).length;if(sc>bs){bs=sc;best=l;}});
+ return best?best.slice(2):'On this copy I can only explain how each number is worked out. Try asking about close rate, time to hire, days open, Over SLA, feedback delays or probation.';}
+async function ask(){const q=ta.value.trim();if(!q)return;if(!sample){ta.value='';add(q,'u');add(localAns(q),'a');return;}ta.value='';add(q,'u');hist.push({role:'user',content:q});send.disabled=true;sug.style.display='none';const out=add('Thinking…','a');
+ try{const msgs=[{role:'user',content:SYS+'\n\nQuestion: '+hist[0].content}].concat(hist.slice(1));const r=await sample(msgs,{tools:TOOLS,cache:false,onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight;}});out.textContent=r.text||'I could not find an answer.';hist.push({role:'assistant',content:out.textContent});}
+ catch(e){out.textContent=e&&e.code==='rate_limited'?'Too many questions just now. Try again in a minute.':e&&e.code==='not_granted'?'Asking Claude is not turned on for this page.':'Something went wrong. Try again.';hist.pop();}
+ send.disabled=false;ta.focus();}
+send.onclick=ask;ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask();}});
+fab.onclick=()=>{box.classList.toggle('on');if(box.classList.contains('on')){if(!log.children.length)add(sample?'Ask me how any number is worked out, or about a role. I only use what is on this dashboard.':'Ask me how any number on this dashboard is worked out.','a');if(!sample)sug.querySelectorAll('button')[1].style.display='none';ta.focus();}};
+box.querySelector('.ask-hd button').onclick=()=>box.classList.remove('on');
+const start=()=>{document.body.appendChild(box);(async()=>{try{if(window.claude&&claude.use){sample=await claude.use('sample');}}catch(e){}document.body.appendChild(fab);if(!sample){ta.placeholder='Ask how a number is worked out, e.g. close rate';}})();};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+/* PDF report: the page on screen, with the current filters, in the current theme. Runs in the browser, no outside service. */
+function pdfHeader(){const pg=document.querySelector('.page.active');if(!pg)return null;let h=pg.querySelector(':scope > .pdf-hd');
+ if(!h){h=document.createElement('div');h.className='pdf-hd';pg.insertBefore(h,pg.firstChild);}
+ const v=id=>{const e=document.getElementById(id);return e&&e.value!=='All'?e.options[e.selectedIndex].text:null;};
+ const f=[v('gCompany'),v('gRecruiter'),v('gDept'),v('gPos'),v('gDate')].filter(Boolean);
+ const now=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ h.innerHTML='<div><b></b><span></span></div><div class="r"><span></span></div>';
+ h.querySelector('b').textContent='MoonTech TA Dashboard · '+(document.getElementById('tb-title')||{}).textContent;
+ h.querySelectorAll('span')[0].textContent=f.length?'Filters: '+f.join(' · '):'All roles, no filters';
+ h.querySelectorAll('span')[1].textContent='Report made '+now+(DATA_LIVE?' · live TA Master':' · backup copy of TA Master');return pg;}
+function loadJs(src){return new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+let _dl=null;(async()=>{try{if(window.claude&&claude.use)_dl=await claude.use('downloads');}catch(e){}})();
+async function makePdf(){const btn=document.getElementById('pdfBtn');const busy=document.createElement('div');busy.className='pdf-busy';busy.textContent='Making the PDF…';
+ const pg=pdfHeader();if(!pg)return;document.body.classList.add('pdf-mode');document.body.appendChild(busy);btn.disabled=true;
+ const fname='TA dashboard - '+((document.getElementById('tb-title')||{}).textContent||'page')+(document.getElementById('gRecruiter').value!=='All'?' - '+document.getElementById('gRecruiter').value:'')+'.pdf';
+ try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  busy.style.visibility='hidden';
+  const bg=getComputedStyle(document.body).backgroundColor||'#0a0e1a';const sc=2;
+  const cv=await html2canvas(pg,{scale:sc,backgroundColor:bg,useCORS:true,logging:false,windowWidth:Math.max(1280,pg.scrollWidth+80)});
+  busy.style.visibility='visible';
+  const top=pg.getBoundingClientRect().top;const cuts=[...pg.querySelectorAll(':scope > *, :scope > * > .card, :scope > * > *')].map(e=>Math.round((e.getBoundingClientRect().bottom-top)*sc)).filter(y=>y>0&&y<=cv.height).sort((a,b)=>a-b);
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'landscape',unit:'pt',format:'a4'});const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),m=24;
+  const scale=(W-2*m)/cv.width,ph=Math.floor((H-2*m)/scale);let y=0,first=true;
+  while(y<cv.height-4){let end=Math.min(cv.height,y+ph);if(end<cv.height){const c=cuts.filter(v=>v>y+ph*0.35&&v<=y+ph);if(c.length)end=c[c.length-1]+Math.round(8*sc);end=Math.min(end,cv.height);}
+   const part=document.createElement('canvas');part.width=cv.width;part.height=end-y;const cx=part.getContext('2d');cx.fillStyle=bg;cx.fillRect(0,0,part.width,part.height);cx.drawImage(cv,0,y,cv.width,end-y,0,0,cv.width,end-y);
+   if(!first)pdf.addPage();first=false;const _c=(bg.match(/\d+/g)||[10,14,26]).map(Number);pdf.setFillColor(_c[0],_c[1],_c[2]);try{pdf.rect(0,0,W,H,'F');}catch(e){}pdf.addImage(part.toDataURL('image/jpeg',0.92),'JPEG',m,m,cv.width*scale,(end-y)*scale);y=end;}
+  const blob=pdf.output('blob');
+  if(_dl){try{await _dl.save({filename:fname,data:blob});}catch(e){if(!(e&&/declin|cancel|abort/i.test(String(e.code||e.message))))throw e;}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+ }catch(e){document.body.classList.remove('pdf-mode');busy.remove();btn.disabled=false;try{window.print();}catch(_){alert('The PDF could not be made here. Use your browser\u2019s Print, then Save as PDF.');}return;}
+ document.body.classList.remove('pdf-mode');busy.remove();btn.disabled=false;}
+window.addEventListener('beforeprint',()=>{try{pdfHeader();}catch(e){}});
+
+/* move helper text into an info icon: hover, focus or tap shows it */
+(function(){
+function host(src){if(src.matches('.kpi-h>span'))return src.parentNode.querySelector('h2');const c=src.closest('.card');return c?c.querySelector('h3'):null;}
+function sync(){document.querySelectorAll('.kpi-h>span,.kpi-src,.rz-hint').forEach(src=>{const t=src.textContent.replace(/\s+/g,' ').trim();const h=host(src);if(!h)return;
+ let b=src._tip;if(!t){if(b)b.style.display='none';return;}
+ if(!b){b=document.createElement('button');b.type='button';b.className='tip';b.innerHTML='i<span class="tip-b" role="tooltip"></span>';h.appendChild(b);src._tip=b;}
+ b.style.display='';if(b._t!==t){b._t=t;b.querySelector('.tip-b').textContent=t;b.setAttribute('aria-label',t);}});}
+document.addEventListener('click',e=>{const b=e.target.closest('.tip');document.querySelectorAll('.tip.open').forEach(x=>{if(x!==b)x.classList.remove('open');});if(b){e.stopPropagation();b.classList.toggle('open');}});
+const start=()=>{sync();let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{sync()}catch(e){}});}).observe(document.querySelector('.content')||document.body,{childList:true,subtree:true,characterData:true});};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 /* ══ CHART HELPER ══ */
 function mk(id,cfg){
   if(CI[id])CI[id].destroy();
   const el=document.getElementById(id);
-  if(el)CI[id]=new Chart(el,cfg);
+  if(el)CI[id]=new Chart(el,chartPolish(cfg));
 }
 
 /* ══ RENDER ALL ══ */
@@ -914,10 +1407,10 @@ function renderOverview(){
   document.getElementById('m-row').innerHTML=`
     <div class="mc gn"><div class="mc-lbl">Active roles now</div><div class="mc-val ok">${open.length}</div><div class="mc-sub">Currently open</div></div>
     <div class="mc tl"><div class="mc-lbl">Total opened · ${dateLabel}</div><div class="mc-val">${totalOpened}</div><div class="mc-sub">${open.length} active · ${Math.max(0,totalOpened-open.length)} closed/paused</div></div>
-    <div class="mc gn"><div class="mc-lbl">Total closed · ${dateLabel}</div><div class="mc-val ok">${closed.length}</div><div class="mc-sub">Avg ${avgC}d to fill</div></div>
+    <div class="mc gn"><div class="mc-lbl">Total closed · ${dateLabel}</div><div class="mc-val ok">${closed.length}</div><div class="mc-sub">Avg ${avgC} days to fill</div></div>
     <div class="mc rd"><div class="mc-lbl">Roles over SLA</div><div class="mc-val warn">${overSla.length}</div><div class="mc-sub">${open.length?Math.round(overSla.length/open.length*100):0}% of active</div></div>
     <div class="mc am"><div class="mc-lbl">Avg days to close</div><div class="mc-val">${avgC}</div><div class="mc-sub">Target: 45 days</div></div>
-    <div class="mc bl"><div class="mc-lbl">Avg time open</div><div class="mc-val">${avgOpen}</div><div class="mc-sub">Active roles · live</div></div>
+    <div class="mc bl"><div class="mc-lbl">Avg days open</div><div class="mc-val">${avgOpen}</div><div class="mc-sub">Active roles · open date to today</div></div>
     <div class="mc pu"><div class="mc-lbl">Paused / on hold</div><div class="mc-val">${paused.length}</div><div class="mc-sub">${rate}% closing rate</div></div>`;
 
   const types=['Full Time','Fractional','Advisor','Freelancer'];
@@ -1277,17 +1770,8 @@ function kCats(r){const t=r.reason||'';if(!t.trim())return parseInt(r.delay)>0?[
 function kDirN(r){const m=String(r.reason||'').match(/(\d+)\s*changes/i);return m?parseInt(m[1]):1;}
 function kStat(r){return r.status==='Paused'?'Paused':r.status;}
 
-function kRows(){
-  const dep=document.getElementById('kDept').value, pos=document.getElementById('kPos').value, rec=document.getElementById('kRec').value;
-  return gd().filter(r=>(dep==='All'||r.dept===dep)&&(rec==='All'||r.recruiter===rec)&&(pos==='All'||r.pos===pos));
-}
-function kOpts(){
-  const all=gd();
-  setOpts('kDept','All departments',[...new Set(all.map(r=>r.dept).filter(Boolean))].sort());
-  setOpts('kRec','All recruiters',[...new Set(all.map(r=>r.recruiter).filter(r=>r&&r!=='Other'))].sort());
-  const dep=document.getElementById('kDept').value, rec=document.getElementById('kRec').value;
-  setOpts('kPos','All positions',[...new Set(all.filter(r=>(dep==='All'||r.dept===dep)&&(rec==='All'||r.recruiter===rec)).map(r=>r.pos).filter(Boolean))].sort((a,b)=>a.localeCompare(b)));
-}
+function kRows(){return gd();}
+function kOpts(){}
 
 function renderKPI(){
   if(!document.getElementById('page-kpi')) return;
@@ -1351,8 +1835,10 @@ function renderKPI(){
   document.getElementById('k-delay-tbody').innerHTML=[...dl].sort((a,b)=>b.dd-a.dd).map(r=>'<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+esc(r.dept)+'</td><td>'+esc(r.hm)+'</td><td>'+kStat(r)+'</td><td class="num" style="font-weight:700">'+(r.dd||'—')+'</td><td>'+r.cats.join(' · ')+'</td></tr>').join('')||'<tr><td colspan="6" style="text-align:center;padding:18px">No delays logged for this filter.</td></tr>';
   document.getElementById('k-delay-sum').textContent=dl.length?(dl.length+' roles · '+dl.reduce((s,r)=>s+r.dd,0)+' delay days'):'No delays logged';
   const allN=gd().length,logged=gd().filter(r=>kCats(r).length).length;
-  document.getElementById('k-hm-miss').innerHTML='<b>Missing data.</b> The TA sheet has a delay or reason for '+logged+' of '+allN+' roles, so these counts are a floor. The number of direction changes is written for only one role (4 changes); the rest count as 1. Slack wait times cover the 4 bottleneck roles only. To make this complete, the TA sheet needs three number columns per role: feedback delay days, direction changes, and approval wait days.';
+  document.getElementById('k-hm-miss').innerHTML='<b>Missing data.</b> The TA sheet has a delay or reason for '+logged+' of '+allN+' roles, so these counts are a floor. The number of direction changes is written for only one role (4 changes); the rest count as 1. Slack wait times cover the 4 bottleneck roles only. The Slack check below adds counts for 17 roles; the TA Master columns AJ to AL (Feedback delays, Direction changes, Approval delays) take over once they are filled.';
 
+  renderCauses(d);
+  try{setTimeout(kjFill,0);}catch(e){}
   renderProbation();
 }
 
@@ -1367,7 +1853,7 @@ function renderProbation(){
     kTile('gn','Completed probation',a.done,'passed their probation date','ok')+
     kTile('rd','Did not complete',a.not,a.res+' resigned · '+a.ter+' let go'+(a.oth?' · '+a.oth+' other':''),'warn')+
     kTile('am','Still in probation',a.in,'probation not finished yet')+
-    kTile('pu','Probation length unknown',a.unk,'location not covered by the rule')+
+    (a.unk?kTile('pu','Probation length unknown',a.unk,'location not covered by the rule'):'')+
     kTile('tl','Completion rate',dec?Math.round(a.done/dec*100)+'%':'—',a.done+' of '+dec+' with a result');
   mk('cKProb',{type:'bar',data:{labels:['Completed','Did not complete','In probation'],datasets:[{data:[a.done,a.not,a.in],backgroundColor:['#4ade9a','#f87171','#fbbf24'],borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:GG.grid,ticks:{...GG.ticks,precision:0}},y:{grid:{display:false},ticks:GG.ticks}}}});
   document.getElementById('k-prob-miss').innerHTML='<b>Method.</b> Totals from the Workforce Report, as of 23 Dec 2026. Only full-time hires count; part-time, hourly, agency, fractional, advisor and intern hires have no probation. Probation follows work location: Cairo 3 months; Dubai, Saudi and full-time remote 6 months. A hire who left before their probation date counts as not completed. This public page shows totals only, not who left.';
@@ -1476,6 +1962,12 @@ function showToast(html){
 initColResize('p-table');
 initColResize('bn-table');
 initColResize('bnf-table');
+/* every KPI page table gets drag-to-resize columns, like the pipeline table */
+function initKpiResize(){document.querySelectorAll('#page-kpi table.tbl').forEach((t,i)=>{if(t.dataset.rz)return;if(!t.id)t.id='kt-'+i;t.classList.add('rszk');
+ t.addEventListener('pointerdown',e=>{if(!e.target.classList.contains('th-rz')||t.classList.contains('fixed'))return;const ths=[...t.querySelectorAll('thead th')];const w=ths.map(h=>h.offsetWidth);ths.forEach((h,k)=>h.style.width=w[k]+'px');t.style.width=t.offsetWidth+'px';t.classList.add('fixed');},true);
+ initColResize(t.id);
+ t.querySelectorAll('.th-rz').forEach(h=>h.addEventListener('pointermove',()=>{if(h.classList.contains('on')){const s=[...t.querySelectorAll('thead th')].reduce((a,x)=>a+x.offsetWidth,0);t.style.width=s+'px';}}));});}
+initKpiResize();
 
 (function(){let m='dark';try{m=localStorage.getItem('ta-theme')||'dark';}catch(e){}applyTheme(m);})();
 setInterval(()=>{if(DATA_LIVE)loadData(true);},5*60*1000);
