@@ -686,6 +686,53 @@ body.light .th-rz::after{background:rgba(15,23,42,.15)}
 @media(min-width:1101px){.g2,.kpi-g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:821px) and (max-width:1119px){.metrics .mc-lbl{min-height:48px}}
 @media(max-width:820px){.mc::before{top:20px}.mc-ic{top:9px;right:10px}.type-cards>div{gap:12px}.tc{padding:16px}}
+/* ═══ KPIs (28 Dec): leaders view and team view ═══ */
+#page-kpi .kvbar{gap:12px;margin-bottom:16px}
+.kvbar .fl-note{font-size:12px}
+.kvsw{border-radius:12px}
+.kvsw button{font-size:13px;font-weight:600;padding:10px 18px;min-height:44px}
+#kYear button{min-height:36px}
+.kctop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kctop h3{margin:0!important;flex:1 1 auto}
+#page-kpi .mc-val small{font-size:16px;font-weight:700;letter-spacing:0;margin-left:2px}
+.khb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 44px;gap:6px 12px;align-items:center;font-size:13px}
+.khb>span{color:#d1d5db;line-height:1.3;overflow-wrap:anywhere}
+.khb>b{text-align:right;font-variant-numeric:tabular-nums;color:#f1f5f9}
+.khb>div{height:18px;position:relative;border-radius:7px;background:rgba(255,255,255,.05)}
+.khb>div>i{display:block;height:100%;border-radius:7px;min-width:3px}
+.khb>div>u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#e8eaf0;border-radius:2px}
+body.light .khb>span{color:#334155}body.light .khb>b{color:#0f172a}
+body.light .khb>div{background:rgba(15,23,42,.06)}body.light .khb>div>u{background:#0f172a}
+.kb-r{background:linear-gradient(90deg,#f8717199,#f87171)}.kb-a{background:linear-gradient(90deg,#fbbf2499,#fbbf24)}.kb-g{background:linear-gradient(90deg,#4ade9a99,#4ade9a)}
+.kb-p{background:linear-gradient(90deg,#a78bfa99,#a78bfa)}.kb-b{background:linear-gradient(90deg,#60a5fa99,#60a5fa)}.kb-s{background:linear-gradient(90deg,#94a3b899,#94a3b8)}
+.kkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#9aa4b2;margin-top:14px}
+.kkey span{display:inline-flex;align-items:center;gap:6px}.kkey i{height:0;width:16px;border-top:2px dashed #fbbf24}.kkey u{width:2px;height:13px;background:#e8eaf0}
+body.light .kkey{color:#64748b}body.light .kkey u{background:#0f172a}
+.kmo{position:relative;height:210px;display:flex;gap:6px;align-items:flex-end;border-bottom:1px solid rgba(255,255,255,.12)}
+.kmo>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.kmo b{position:relative;z-index:1;align-self:center;padding:0 3px;border-radius:4px;background:#0e131f;font-size:12px;line-height:16px;font-weight:600;color:#e2e8f0;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.kmo>div>i{display:block;border-radius:7px 7px 0 0;margin:0 auto;width:100%;max-width:38px}
+.kmo .kb-r{background:linear-gradient(0deg,#f8717199,#f87171)}.kmo .kb-g{background:linear-gradient(0deg,#4ade9a99,#4ade9a)}
+.kmo>u{position:absolute;left:0;right:0;height:0;border-top:2px dashed #fbbf24;display:block}
+.kmx{display:flex;gap:6px;margin-top:6px;font-size:11.5px;color:#9aa4b2;text-align:center}
+.kmx>div{flex:1 1 0;min-width:0;line-height:1.35}
+body.light .kmo{border-color:rgba(15,23,42,.15)}body.light .kmo b{color:#0f172a;background:#fff}body.light .kmx{color:#64748b}
+.kst{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px;margin:4px 0 16px}
+.kst i{display:block;height:100%}
+.kpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kpg b{display:block;font:800 26px/1.1 Manrope,Inter,sans-serif;color:#f8fafc}
+.kpg span{display:flex;gap:6px;align-items:center;font-size:12.5px;line-height:1.35;color:#cbd5e1;margin-top:6px}
+.kpg span i{width:10px;height:10px;border-radius:3px;flex:none}
+.kbig{font:800 34px/1.1 Manrope,Inter,sans-serif;color:#f8fafc;margin-bottom:12px}
+.kbig small{font:500 14px/1.4 Inter,sans-serif;color:#cbd5e1;margin-left:4px}
+body.light .kpg b,body.light .kbig{color:#0f172a}body.light .kpg span,body.light .kbig small{color:#475569}
+.khow{padding:0 22px 20px;display:grid;gap:10px;font-size:13px;line-height:1.5;color:#cbd5e1}
+.khow b{color:#f1f5f9}body.light .khow{color:#475569}body.light .khow b{color:#0f172a}
+.kempty{font-size:13px;color:#9aa4b2;padding:24px 0}
+#k-team .tdp{max-width:none}
+#k-team .kpi-sec:first-child{margin-top:0!important}
+@media(max-width:820px){#k-lead .kpi-g2{grid-template-columns:minmax(0,1fr)!important}#kYear{max-width:100%}.kvbar .kvsw{width:100%}.kvsw button{flex:1}.khb{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}.kmo b{font-size:11px}
+ #k-team .kpi-tbl .tbl{min-width:520px}.khow{padding:0 16px 16px}}
 </style>
 </head>
 <body>
@@ -795,64 +842,45 @@ body.light .th-rz::after{background:rgba(15,23,42,.15)}
       </div>
 
       <div class="page" id="page-kpi">
-        <div class="kpi-flt">
+        <div class="kpi-flt kvbar">
+          <div class="seg kvsw" id="kView" role="group" aria-label="KPI view"><button type="button" data-v="lead" class="on" aria-pressed="true">Leaders view</button><button type="button" data-v="team" aria-pressed="false">Team view</button></div>
           <span class="fl-note" id="kAsOf"></span>
-          <nav class="kj" aria-label="KPI sections"><a href="#ks-tth">Time to hire<b id="kj-tth"></b></a><a href="#ks-open">Open roles<b id="kj-open"></b></a><a href="#ks-delay">Delays<b id="kj-delay"></b></a><a href="#ks-prob">Probation<b id="kj-prob"></b></a></nav>
-        </div>
-        
-        <div class="kpi-sec" id="ks-tth">
-          <div class="kpi-h"><h2>Time to hire</h2><span>Closed roles · days from open date to close date</span></div>
-          <div class="kpi-tiles" id="k-tth-tiles"></div>
-          <div class="kpi-g2">
-            <div class="card"><h3>Average time to hire by department</h3><div class="cw" style="height:260px"><canvas id="cKDept"></canvas></div></div>
-            <div class="card"><h3>By department</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Department</th><th class="num">Closed</th><th class="num">Avg days</th><th class="num">Fastest</th><th class="num">Slowest</th></tr></thead><tbody id="k-dept-tbody"></tbody></table></div></div>
-          </div>
-          <details class="card kx"><summary><span class="kx-t">Time to hire by position</span><span class="kx-s" id="k-pos-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Recruiter</th><th>Opened</th><th>Closed</th><th class="num">Days to hire</th><th class="num">vs SLA</th></tr></thead><tbody id="k-pos-tbody"></tbody></table></div></details>
         </div>
 
-        <div class="kpi-sec" id="ks-open">
-          <div class="kpi-h"><h2>Roles not closed yet</h2><span>Open roles · actual days open up to today</span></div>
-          <div class="kpi-tiles" id="k-open-tiles" style="grid-template-columns:repeat(4,1fr)"></div>
-          <details class="card kx"><summary><span class="kx-t">Days open to date, by role</span><span class="kx-s" id="k-open-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Recruiter</th><th>Hiring manager</th><th>Opened</th><th class="num">Days open</th><th class="num">SLA</th><th class="num">Over SLA</th></tr></thead><tbody id="k-open-tbody"></tbody></table></div></details>
+        <div id="k-lead">
+          <div class="kpi-tiles" id="k-tiles"></div>
+          <div class="kpi-g2">
+            <div class="card"><h3>Days to hire, by month closed</h3><div id="k-months"></div></div>
+            <div class="card"><h3>Open roles, longest first</h3><div id="k-longest"></div></div>
+          </div>
+          <div class="kpi-g2">
+            <div class="card"><div class="kctop"><h3>Quality of hire: probation</h3><div class="seg" id="kYear"><button type="button" data-y="2026" class="on">2026 hires</button><button type="button" data-y="2025">2025 hires</button><button type="button" data-y="All">Both</button></div></div><div id="k-prob"></div></div>
+            <div class="card"><h3>What holds roles up</h3><div id="k-causes"></div></div>
+          </div>
+          <details class="card kx"><summary><span class="kx-t">How each number is worked out</span><span class="kx-s"></span><span class="kx-h">Show</span></summary><div class="khow">
+            <div><b>Average days to hire:</b> open date to close date, for every closed role. The target is 45 days.</div>
+            <div><b>Average days open:</b> days since opening, for every role still open.<span id="k-zero"></span></div>
+            <div><b>Completed probation:</b> full-time hires who passed their probation date, out of those with a result. Probation is 3 months in Cairo and 6 months in Dubai, Saudi and remote. Totals are from the Workforce Report on 23 Dec 2026 and follow the company and year filters only.</div>
+            <div><b>Closing rate:</b> closed roles out of closed plus open. Paused and cancelled roles are left out.</div>
+            <div><b>Filled on time:</b> closed roles filled within their own SLA.</div>
+            <div><b>What holds roles up:</b> each role counts once per cause, whether the TA sheet or the Slack check of 23 Dec shows it. A role can have several causes.</div>
+          </div></details>
         </div>
 
-        <div class="kpi-sec" id="ks-delay">
-          <div class="kpi-h"><h2>Hiring manager delays</h2><span>Delay days and reasons logged in the TA sheet, plus Slack review waits</span></div>
-          <div class="kpi-tiles" id="k-hm-tiles"></div>
-          <div class="kpi-g2">
-            <div class="card"><h3>Delay reasons, roles affected</h3><div class="cw" style="height:240px"><canvas id="cKReason"></canvas></div></div>
-            <div class="card"><h3>By reason</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Reason</th><th class="num">Roles</th><th class="num">Delay days logged</th><th class="num">Avg days per role</th></tr></thead><tbody id="k-reason-tbody"></tbody></table></div></div>
+        <div id="k-team" hidden>
+          <div class="kpi-sec" id="ks-tth"><div class="kpi-h"><h2>Time to hire</h2></div>
+            <div class="card"><h3>By department</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Department</th><th class="num">Closed</th><th class="num">Avg days</th><th class="num">Filled on time</th></tr></thead><tbody id="k-dept-tbody"></tbody></table></div></div>
+            <details class="card kx"><summary><span class="kx-t">By position</span><span class="kx-s" id="k-pos-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Recruiter</th><th>Opened</th><th>Closed</th><th class="num">Days to hire</th><th class="num">vs SLA</th></tr></thead><tbody id="k-pos-tbody"></tbody></table></div></details>
           </div>
-          <div class="kpi-g2">
-            <div class="card"><h3>By hiring manager</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Hiring manager</th><th class="num">Roles delayed</th><th class="num">Feedback delays</th><th class="num">Direction changes</th><th class="num">Approval waits</th><th class="num">Delay days</th></tr></thead><tbody id="k-hm-tbody"></tbody></table></div></div>
-            <div class="card"><h3>Slack review requests, by reviewer</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Reviewer</th><th class="num">Requests</th><th class="num">Avg days to feedback</th><th class="num">Over 3 days</th><th class="num">Still waiting</th><th class="num">Longest wait</th></tr></thead><tbody id="k-rev-tbody"></tbody></table></div>
-              <div class="kpi-src" id="k-rev-src"></div></div>
+          <div class="kpi-sec" id="ks-open"><div class="kpi-h"><h2>Open roles</h2></div>
+            <div class="card"><h3>Days open to date, by role</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Recruiter</th><th>Hiring manager</th><th>Opened</th><th class="num">Days open</th><th class="num">SLA</th><th class="num">Over SLA</th></tr></thead><tbody id="k-open-tbody"></tbody></table></div></div>
           </div>
-          <details class="card kx"><summary><span class="kx-t">Every role with a delay logged</span><span class="kx-s" id="k-delay-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Department</th><th>Hiring manager</th><th>Status</th><th class="num">Delay days</th><th>Reasons</th></tr></thead><tbody id="k-delay-tbody"></tbody></table></div></details>
-          <div class="kpi-h kpi-sub" style="margin-top:18px"><h2>Delay causes checked in Slack</h2><span>Counts per role from the TA Master columns AJ to AL when filled, otherwise from the Slack check on 23 Dec</span></div>
-          <div class="kpi-tiles" id="k-sc-tiles"></div>
-          <div class="kpi-g2">
-            <div class="card"><h3>Times each cause held a role</h3><div class="cw" style="height:200px"><canvas id="cKCause"></canvas></div></div>
-            <div class="card"><h3>By cause</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Cause</th><th class="num">Roles</th><th class="num">Times</th><th class="num">Days lost measured</th></tr></thead><tbody id="k-sc-tbody"></tbody></table></div><div class="kpi-src">Days count only where Slack shows both the ask and the answer, or the ask is still open today. Direction changes have no days.</div></div>
+          <div class="kpi-sec" id="ks-delay"><div class="kpi-h"><h2>Delays</h2></div>
+            <div class="card"><h3>By hiring manager</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Hiring manager</th><th class="num">Roles delayed</th><th class="num">Feedback</th><th class="num">Direction</th><th class="num">Approval</th></tr></thead><tbody id="k-hm-tbody"></tbody></table></div></div>
+            <details class="card kx"><summary><span class="kx-t">Every delayed role, sheet and Slack together</span><span class="kx-s" id="k-delay-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Hiring manager</th><th>Status</th><th>Causes</th><th class="num">Days in TA sheet</th><th class="num">Days dated in Slack</th></tr></thead><tbody id="k-delay-tbody"></tbody></table></div></details>
+            <div class="card"><h3>Slack review requests, by reviewer</h3><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Reviewer</th><th class="num">Requests</th><th class="num">Avg days to feedback</th><th class="num">Over 3 days</th><th class="num">Still waiting</th><th class="num">Longest wait</th></tr></thead><tbody id="k-rev-tbody"></tbody></table></div><div class="kpi-src" id="k-rev-src"></div></div>
+            <details class="card kx"><summary><span class="kx-t">Where the TA sheet and Slack disagree</span><span class="kx-s" id="k-mm-sum"></span><span class="kx-h">Show list</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>TA sheet says</th><th>Slack shows</th></tr></thead><tbody id="k-mm-tbody"></tbody></table></div></details>
           </div>
-          <details class="card kx"><summary><span class="kx-t">Every role with a Slack-checked cause</span><span class="kx-s" id="k-sc-sum"></span><span class="kx-h">Show table</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>Status</th><th class="num">Feedback</th><th class="num">Direction</th><th class="num">Approval</th><th class="num">Days lost</th><th>What held it</th></tr></thead><tbody id="k-sc-role"></tbody></table></div></details>
-          <details class="card kx"><summary><span class="kx-t">Where the TA sheet and Slack disagree</span><span class="kx-s" id="k-mm-sum"></span><span class="kx-h">Show list</span></summary><div class="kpi-tbl"><table class="tbl"><thead><tr><th>Position</th><th>TA sheet says</th><th>Slack shows</th></tr></thead><tbody id="k-mm-tbody"></tbody></table></div></details>
-          <div class="kpi-miss" id="k-hm-miss"></div>
-        </div>
-
-        <div class="kpi-sec" id="ks-prob">
-          <div class="kpi-h"><h2>Probation outcomes</h2><span>Full-time hires only · probation 3 months in Cairo, 6 months in Dubai, Saudi and remote · no probation for fractional or part-time roles</span></div>
-          <div class="kpi-flt">
-            <div class="seg" id="kYear"><button type="button" data-y="2026" class="on">2026 hires</button><button type="button" data-y="2025">2025 hires</button><button type="button" data-y="All">Both years</button></div>
-            
-            <select class="fsel2" id="kCo" onchange="renderProbation()"><option value="All">All companies</option><option value="MoonTech">MoonTech</option><option value="ITCAN">ITCAN</option></select>
-          </div>
-          <div class="kpi-tiles" id="k-prob-tiles" style="grid-template-columns:repeat(5,1fr)"></div>
-          <div>
-            <div class="card"><h3>Probation outcomes</h3><div class="cw" style="height:260px"><canvas id="cKProb"></canvas></div></div>
-            
-          </div>
-          <div class="kpi-miss" id="k-prob-miss"></div>
         </div>
       </div>
 
@@ -1097,14 +1125,6 @@ const CAUSE_DAYS_IX=1;
 
 /* Slack-checked delay causes (23 Dec). Sheet columns AJ-AL win when filled. */
 
-function kjFill(){const T=id=>{const e=document.getElementById(id);return e?e.textContent:'';};
- const g=(id,re)=>{const m=T(id).match(re);return m?m[1]:'';};
- const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v?' '+v:'';};
- set('kj-tth',g('k-pos-sum',/avg (\d+) days/)?g('k-pos-sum',/avg (\d+) days/)+'d':'');
- set('kj-open',g('k-open-sum',/^(\d+) roles/));
- set('kj-delay',g('k-sc-sum',/^(\d+) roles/));
- const pt=document.getElementById('k-prob-tiles');const pv=pt?[...pt.querySelectorAll('.mc-val')].map(e=>e.textContent.trim()).find(t=>/%$/.test(t)):'';set('kj-prob',pv||'');}
-
 /* hero insights: worked out from the same rows the page shows */
 function heroCalc(d,pid){const t=kToday(),D=86400000,set=(id,v,n)=>{const e=document.getElementById('h-'+pid+'-'+id);if(e)e.innerHTML=v;const m=document.getElementById('h-'+pid+'-'+id+'-n');if(m)m.textContent=n||'';};
  const op=d.filter(r=>r.status==='Open').map(r=>({...r,od:kOpenDays(r)}));
@@ -1130,21 +1150,14 @@ try{Chart.register({id:'gradFill',beforeDatasetsDraw(c){const t=c.config.type;if
 function kKey(r){return String(r.pos||'').trim().toLowerCase();}
 function kSlackFor(r,list){const p=kKey(r),od=new Date(String(r.openDate).slice(0,10));return list.find(x=>{const [kp,kd,kh]=x.k.split('|');return kp===p&&Math.abs(new Date(kd)-od)<=1.5*86400000&&(!kh||kh===String(r.hm||'').trim().toLowerCase());});}
 function kNum(v){v=String(v??'').replace(/[^0-9.\-]/g,'').trim();return v===''||isNaN(+v)?null:+v;}
-function renderCauses(d){
-  const rows=d.map(r=>{const s=kSlackFor(r,SLACK_CAUSES);const sh=[r.fbN,r.dirN,r.apN].some(v=>v!==null);
-    const f=sh?(r.fbN||0):(s?s.f:0),dd=sh?(r.dirN||0):(s?s.d:0),a=sh?(r.apN||0):(s?s.a:0);
-    const ev=s?s.ev:[];const lost=ev.reduce((t,e)=>t+(+e[CAUSE_DAYS_IX]||0),0);
-    return{...r,f,dd2:dd,a,ev,lost,src:sh?'sheet':'slack'};}).filter(r=>r.f||r.dd2||r.a);
-  const sumC=(c,ix)=>rows.reduce((t,r)=>t+r.ev.filter(e=>e[0]===c).reduce((u,e)=>u+(+e[ix]||0),0),0);
-  const C=[['Feedback delay','f','am'],['Direction change','dd2','pu'],['Approval delay','a','rd']].map(([c,k,col])=>({c,col,roles:rows.filter(r=>r[k]>0).length,times:rows.reduce((t,r)=>t+r[k],0),days:sumC(c,CAUSE_DAYS_IX),dn:rows.reduce((t,r)=>t+r.ev.filter(e=>e[0]===c&&+e[CAUSE_DAYS_IX]>0).length,0)}));
-  document.getElementById('k-sc-tiles').innerHTML=C.map(x=>kTile(x.col,x.c+'s',x.times,'across '+x.roles+' roles'+(x.days?' · '+x.days+' days lost on the '+x.dn+' with dates':''))).join('')+kTile('bl','Days lost, measured',rows.reduce((t,r)=>t+r.lost,0),rows.length+' roles with a cause');
-  document.getElementById('k-sc-tbody').innerHTML=C.map(x=>'<tr><td class="tdp">'+x.c+'</td><td class="num">'+x.roles+'</td><td class="num" style="font-weight:700">'+x.times+'</td><td class="num">'+(x.days||'—')+'</td></tr>').join('');
-  mk('cKCause',{type:'bar',data:{labels:C.map(x=>x.c),datasets:[{label:'Times',data:C.map(x=>x.times),backgroundColor:['#fbbf24','#a78bfa','#f87171'],borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' times · '+C[c.dataIndex].roles+' roles'+(C[c.dataIndex].days?' · '+C[c.dataIndex].days+' days lost':'')}}},scales:{x:{grid:GG.grid,ticks:{...GG.ticks,precision:0}},y:{grid:{display:false},ticks:GG.ticks}}}});
-  document.getElementById('k-sc-role').innerHTML=[...rows].sort((a,b)=>b.lost-a.lost||(b.f+b.dd2+b.a)-(a.f+a.dd2+a.a)).map(r=>'<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+kStat(r)+'</td><td class="num">'+(r.f||'—')+'</td><td class="num">'+(r.dd2||'—')+'</td><td class="num">'+(r.a||'—')+'</td><td class="num" style="font-weight:700">'+(r.lost||'—')+'</td><td style="font-size:11.5px">'+(r.ev.length?r.ev.map(causeText).join('<br>'):'From the TA sheet')+'</td></tr>').join('')||'<tr><td colspan="7" style="text-align:center;padding:18px">No causes for this filter.</td></tr>';
-  document.getElementById('k-sc-sum').textContent=rows.length?(rows.length+' roles · '+rows.reduce((t,r)=>t+r.lost,0)+' days lost measured'):'None for this filter';
-  const mm=SLACK_MISMATCH.filter(m=>d.some(r=>kSlackFor(r,[{k:m[0]}])));
-  document.getElementById('k-mm-tbody').innerHTML=mm.map(m=>{const r=d.find(r=>kSlackFor(r,[{k:m[0]}]));return '<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+esc(m[1])+'</td><td>'+esc(m[2])+'</td></tr>';}).join('')||'<tr><td colspan="3" style="text-align:center;padding:18px">No differences for this filter.</td></tr>';
-  document.getElementById('k-mm-sum').textContent=mm.length+' roles';
+/* Delay causes for one role: the TA sheet's reason text and the Slack check together, each cause once */
+const KCAUSE={'Approval / budget wait':'Approval or budget','Offer / salary':'Offer or salary','Not stated':'Other'};
+function kDelay(r){
+  const s=kSlackFor(r,SLACK_CAUSES),sh=[r.fbN,r.dirN,r.apN].some(v=>v!==null);
+  const f=sh?(r.fbN||0):(s?s.f:0),d=sh?(r.dirN||0):(s?s.d:0),a=sh?(r.apN||0):(s?s.a:0);
+  const c=new Set(kCats(r).map(x=>KCAUSE[x]||x));
+  if(f)c.add('Feedback delay');if(d)c.add('Direction change');if(a)c.add('Approval or budget');
+  return{...r,c:[...c],sheetDays:parseInt(r.delay)||0,slackDays:s?s.ev.reduce((t,e)=>t+(+e[CAUSE_DAYS_IX]||0),0):0};
 }
 function parseRow(r){
   // Flexible header lookup: trims + lowercases keys so 'STAGE', ' Role Status', etc. all match
@@ -1347,19 +1360,19 @@ function chartPolish(cfg){try{const o=cfg.options=cfg.options||{};const t=cfg.ty
 /* Ask about this dashboard: answers come from Claude, using only this page's data and definitions */
 (function(){
 const DEFS=`Metric definitions on this dashboard (all follow the left-side filters: company, recruiter, department, position, date range):
-- Close rate = closed roles ÷ (closed + open roles) in the filter. Paused / on hold roles are left out of both sides.
+- Closing rate (close rate) = closed roles ÷ (closed + open roles) in the filter. Paused / on hold roles are left out of both sides.
 - Avg time to hire = average Days_Open of closed roles; for a closed role the sheet counts days from Open_Date to Closed_Date.
 - Avg days open = average days open of roles still open, counted from Open_Date to today (on the backup copy, the sheet's own day counts).
-- Fastest / Slowest = the closed role with the fewest / most days from open to close.
+- Filled on time = closed roles whose days from open to close are within their own SLA_Days ÷ all closed roles. The target for average days to hire is 45 days.
 - Over SLA = open roles whose days open are more than their SLA_Days. Roles over SLA on the overview counts roles past their SLA.
-- Oldest open role = the open role with the most days open.
+- Longest open role = the open role with the most days open.
 - A delay only counts once a role has passed its SLA.
 - Feedback delays (sheet column AJ) = times a hiring manager or leader left a candidate review unanswered over 3 days or had to be chased, read from the role's Slack channels.
 - Direction changes (AK) = times the role's scope, level, location or type was changed after it opened.
 - Approval delays (AL) = times a final, leader or budget approval was waited on.
-- Days lost, measured = days only for waits where Slack shows both the ask date and the answer date (feedback 136 + approval 88 = 224 in the full view). Waits without clear dates add no days.
+- What holds roles up = roles per delay cause; each role counts once per cause, whether the TA sheet or the Slack check shows it. Days dated in Slack = days only for waits where Slack shows both the ask date and the answer date.
 - Delay (AC) = days the sheet logs as delay; Reason (AD) = the reason typed in the sheet.
-- Probation: Cairo 3 months; Dubai, Saudi and full-time remote 6 months; fractional and part-time roles have no probation. Completion rate = completed ÷ (completed + did not complete); people still in probation are left out.`;
+- Probation: Cairo 3 months; Dubai, Saudi and full-time remote 6 months; fractional and part-time roles have no probation. Completed probation = completed ÷ (completed + did not complete); people still in probation are left out.`;
 const fab=document.createElement('button');fab.className='ask-fab';fab.setAttribute('aria-label','Ask about this dashboard');
 fab.innerHTML='<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-6 2 2-5a8 8 0 1 1 16-4z"/></svg>Ask';
 const box=document.createElement('section');box.className='ask';box.setAttribute('aria-label','Ask about this dashboard');
@@ -1842,94 +1855,80 @@ function kDirN(r){const m=String(r.reason||'').match(/(\d+)\s*changes/i);return 
 function kStat(r){return r.status==='Paused'?'Paused':r.status;}
 
 function kRows(){return gd();}
-function kOpts(){}
-
+let KYEAR='2026';
+const K_TARGET=45;
+const K_IC={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',pct:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',check:'<path d="M4 12l5 5L20 6"/>'};
 function renderKPI(){
   if(!document.getElementById('page-kpi')) return;
-  kOpts();
-  const d=kRows();
-  document.getElementById('kAsOf').textContent=DATA_LIVE?'Live from the TA Master sheet':'Snapshot of the TA Master sheet, 10 Dec 2026 · open-role days counted to today';
+  const d=kRows(),put=(id,h)=>{document.getElementById(id).innerHTML=h;},txt=(id,t)=>{document.getElementById(id).textContent=t;};
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':null,days=v=>v===null?null:v+' <small>days</small>';
+  const none=(n,t)=>'<tr><td colspan="'+n+'" style="text-align:center;padding:18px">'+t+'</td></tr>';
+  const diff=o=>'<span class="dc '+(o>0?(o>30?'dr':'da'):'dg')+'">'+(o>0?'+'+o:o)+'</span>';
+  const bar=(l,v,max,c,sla)=>'<span>'+esc(l)+'</span><div><i class="kb-'+c+'" style="width:'+v/max*100+'%"></i>'+(sla?'<u style="left:'+sla/max*100+'%"></u>':'')+'</div><b>'+v+'</b>';
+  const tile=(cls,lbl,val,sub,v,ic)=>kTile(cls,lbl,val,sub,v).replace(/<\/div>$/,'<div class="mc-ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+K_IC[ic]+'</svg></div></div>');
+  txt('kAsOf',(DATA_LIVE?'Live from the TA Master sheet':'Copy of the TA Master sheet')+' · '+d.length+' roles in view');
 
-  /* 1. Time to hire */
   const cl=d.filter(r=>r.status==='Closed').map(r=>({...r,tth:kTth(r)})).filter(r=>r.tth!==null);
-  const tv=cl.map(r=>r.tth);
-  const within=cl.filter(r=>r.tth<=r.sla).length;
-  const fast=cl.length?cl.reduce((a,b)=>b.tth<a.tth?b:a):null, slow=cl.length?cl.reduce((a,b)=>b.tth>a.tth?b:a):null;
-  document.getElementById('k-tth-tiles').innerHTML=
-    kTile('bl','Avg time to hire',kAvg(tv),'days · '+cl.length+' closed roles')+
-    kTile('am','Avg days open',(()=>{const o=d.filter(r=>r.status==='Open').map(kOpenDays);return o.length?kAvg(o):null;})(),'open roles · open date to today')+
-    kTile('gn','Close rate',(()=>{const o=d.filter(r=>r.status==='Open').length;return (cl.length+o)?Math.round(cl.length/(cl.length+o)*100)+'%':null;})(),cl.length+' closed · '+d.filter(r=>r.status==='Open').length+' open','ok')+
-    kTile('gn','Fastest',fast?fast.tth:null,fast?esc(fast.pos):'')+
-    kTile('rd','Slowest',slow?slow.tth:null,slow?esc(slow.pos):'','warn');
-  const byD={};cl.forEach(r=>{(byD[r.dept||'—']=byD[r.dept||'—']||[]).push(r.tth);});
-  const dRows=Object.entries(byD).map(([k,v])=>({k,n:v.length,avg:kAvg(v),med:kMed(v),min:Math.min(...v),max:Math.max(...v)})).sort((a,b)=>b.avg-a.avg);
-  document.getElementById('k-dept-tbody').innerHTML=dRows.map(x=>'<tr><td class="tdp">'+esc(x.k)+'</td><td class="num">'+x.n+'</td><td class="num" style="font-weight:700">'+x.avg+'</td><td class="num">'+x.min+'</td><td class="num">'+x.max+'</td></tr>').join('')||'<tr><td colspan="6" style="text-align:center;padding:18px">No closed roles for this filter.</td></tr>';
-  mk('cKDept',{type:'bar',data:{labels:dRows.map(x=>x.k),datasets:[{label:'Avg days',data:dRows.map(x=>x.avg),backgroundColor:dRows.map(x=>x.avg>45?'#f87171':x.avg>30?'#fbbf24':'#4ade9a'),borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' days avg · '+dRows[c.dataIndex].n+' closed'}}},scales:{x:{grid:GG.grid,ticks:GG.ticks,title:{display:true,text:'Days',color:'#6b7280',font:{size:10}}},y:{grid:{display:false},ticks:GG.ticks}}}});
-  document.getElementById('k-pos-tbody').innerHTML=[...cl].sort((a,b)=>b.tth-a.tth).map(r=>{const o=r.tth-r.sla,cls=o>0?(o>30?'dr':'da'):'dg';return '<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+esc(r.dept)+'</td><td>'+esc(r.recruiter)+'</td><td>'+kFmt(r.openDate)+'</td><td>'+kFmt(r.closedDate)+'</td><td class="num" style="font-weight:700">'+r.tth+'</td><td class="num"><span class="dc '+cls+'">'+(o>0?'+'+o:o)+'</span></td></tr>';}).join('')||'<tr><td colspan="7" style="text-align:center;padding:18px">No closed roles for this filter.</td></tr>';
+  const op=d.filter(r=>r.status==='Open').map(r=>({...r,od:kOpenDays(r)})).sort((a,b)=>b.od-a.od);
+  const within=cl.filter(r=>r.tth<=r.sla).length,late=op.filter(r=>r.od>r.sla).length;
+  const avgH=kAvg(cl.map(r=>r.tth)),avgO=kAvg(op.map(r=>r.od));
+  const p=PROB_AGG[KYEAR+'|'+GF.company]||{done:0,not:0,in:0},dec=p.done+p.not,yl=KYEAR==='All'?'2025 and 2026 hires':KYEAR+' hires';
 
-  document.getElementById('k-pos-sum').textContent=cl.length?(cl.length+' roles · avg '+kAvg(tv)+' days'):'No closed roles';
-  /* 2. Open roles */
-  const op=d.filter(r=>r.status==='Open').map(r=>({...r,od:kOpenDays(r)}));
-  const ov=op.filter(r=>r.od>r.sla);
-  const oldest=op.length?op.reduce((a,b)=>b.od>a.od?b:a):null;
-  document.getElementById('k-open-tiles').innerHTML=
-    kTile('bl','Roles not closed',op.length,'open right now')+
-    kTile('am','Avg days open',kAvg(op.map(r=>r.od)),'open date to today')+
-    kTile('rd','Over SLA',ov.length,op.length?Math.round(ov.length/op.length*100)+'% of open roles':'','warn')+
-    kTile('rd','Oldest open role',oldest?oldest.od:null,oldest?esc(oldest.pos):'','warn');
-  document.getElementById('k-open-tbody').innerHTML=[...op].sort((a,b)=>b.od-a.od).map(r=>{const o=r.od-r.sla,cls=o>0?(o>30?'dr':'da'):'dg';return '<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+esc(r.dept)+'</td><td>'+esc(r.recruiter)+'</td><td>'+esc(r.hm)+'</td><td>'+kFmt(r.openDate)+'</td><td class="num" style="font-weight:700">'+r.od+'</td><td class="num">'+r.sla+'</td><td class="num"><span class="dc '+cls+'">'+(o>0?'+'+o:o)+'</span></td></tr>';}).join('')||'<tr><td colspan="8" style="text-align:center;padding:18px">No open roles for this filter.</td></tr>';
+  /* Leaders view: six numbers */
+  put('k-tiles',
+    tile('bl','Average days to hire',days(avgH),cl.length+' closed role'+(cl.length===1?'':'s')+' · target '+K_TARGET+' days',avgH===null?'':avgH>K_TARGET?'warn':'ok','clock')+
+    tile('am','Average days open',days(avgO),op.length+' role'+(op.length===1?'':'s')+' not closed yet · '+late+' over SLA','','brief')+
+    tile('rd','Longest open role',days(op.length?op[0].od:null),op.length?esc(op[0].pos):'No open roles','warn','alert')+
+    tile('gn','Completed probation',dec?p.done+' <small>of '+dec+'</small>':null,dec?pct(p.done,dec)+' of '+yl+' with a result · '+p.in+' still in probation':'No hires with a result','ok','user')+
+    tile('tl','Closing rate',pct(cl.length,cl.length+op.length),cl.length+' closed · '+op.length+' still open','','pct')+
+    tile('pu','Filled on time',pct(within,cl.length),within+' of '+cl.length+' closed role'+(cl.length===1?'':'s')+' within SLA','','check'));
+  const t0=kToday(),zero=op.filter(r=>r.od===0&&!(kDate(r.openDate)&&t0-kDate(r.openDate)<KDAY)).length;
+  txt('k-zero',zero?' The sheet shows 0 days for '+zero+' open role'+(zero>1?'s':'')+', so the real average is higher.':'');
 
-  document.getElementById('k-open-sum').textContent=op.length?(op.length+' roles · avg '+kAvg(op.map(r=>r.od))+' days · '+ov.length+' over SLA'):'No open roles';
-  /* 3. Hiring manager delays */
-  const dl=d.map(r=>({...r,cats:kCats(r),dd:parseInt(r.delay)||0})).filter(r=>r.cats.length);
-  const has=c=>dl.filter(r=>r.cats.includes(c));
-  const fb=has('Feedback delay'),dc=has('Direction change'),ap=has('Approval / budget wait');
-  const dirN=dc.reduce((s,r)=>s+kDirN(r),0);
+  /* Days to hire by month closed, last 12 months with a close */
+  const by={};cl.forEach(r=>{const x=kDate(r.closedDate);if(x){const k=x.getFullYear()*12+x.getMonth();(by[k]=by[k]||[]).push(r.tth);}});
+  const ms=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(-12).map(k=>({l:new Date(Math.floor(k/12),k%12,1).toLocaleDateString('en-GB',{month:'short'}),n:by[k].length,v:kAvg(by[k])}));
+  const mm=Math.max(K_TARGET,...ms.map(m=>m.v))*1.14;
+  put('k-months',ms.length?'<div class="kmo">'+ms.map(m=>'<div title="'+m.l+': '+m.v+' days, '+m.n+' closed"><b>'+m.v+'</b><i class="kb-'+(m.v>K_TARGET?'r':'g')+'" style="height:'+m.v/mm*100+'%"></i></div>').join('')+'<u style="bottom:'+K_TARGET/mm*100+'%"></u></div><div class="kmx">'+ms.map(m=>'<div>'+m.l+'<br>'+m.n+'</div>').join('')+'</div><div class="kkey"><span><i></i>'+K_TARGET+'-day target</span><span>Second line: roles closed that month</span></div>':'<div class="kempty">No closed roles for this filter.</div>');
+
+  const top=op.slice(0,8),om=Math.max(1,...top.map(r=>Math.max(r.od,r.sla)));
+  put('k-longest',top.length?'<div class="khb">'+top.map(r=>bar(r.pos,r.od,om,r.od>r.sla?(r.od-r.sla>30?'r':'a'):'g',r.sla)).join('')+'</div><div class="kkey"><span><u></u>SLA in days</span>'+(op.length>8?'<span>'+(op.length-8)+' more in the team view</span>':'')+'</div>':'<div class="kempty">No open roles for this filter.</div>');
+
+  /* Probation totals, from the Workforce Report */
+  put('k-prob',dec+p.in?'<div class="kbig">'+(pct(p.done,dec)||'—')+' <small>completed probation, '+p.done+' of '+dec+' with a result</small></div><div class="kst">'+[['g',p.done],['r',p.not],['a',p.in]].filter(x=>x[1]).map(x=>'<i class="kb-'+x[0]+'" style="flex:'+x[1]+' 1 0"></i>').join('')+'</div><div class="kpg"><div><b>'+p.done+'</b><span><i class="kb-g"></i>Completed</span></div><div><b>'+p.not+'</b><span><i class="kb-r"></i>Did not complete</span></div><div><b>'+p.in+'</b><span><i class="kb-a"></i>Still in probation</span></div></div>':'<div class="kempty">No hires for this filter.</div>');
+
+  /* Delay causes, sheet and Slack merged */
+  const dl=d.map(kDelay).filter(r=>r.c.length);
+  const cs=[['Feedback delay','a'],['Direction change','p'],['Approval or budget','r'],['Hold, cancel or scope','s'],['Offer or salary','b'],['Candidate quality','g'],['Other','s']].map(([c,k])=>({c,k,n:dl.filter(r=>r.c.includes(c)).length})).filter(x=>x.n).sort((x,y)=>(x.c==='Other')-(y.c==='Other')||y.n-x.n);
+  put('k-causes',cs.length?'<div class="kbig">'+dl.length+' <small>of '+d.length+' roles have a delay reason logged</small></div><div class="khb">'+cs.map(x=>bar(x.c,x.n,Math.max(...cs.map(y=>y.n)),x.k)).join('')+'</div>':'<div class="kempty">No delays logged for this filter.</div>');
+
+  /* Team view: time to hire */
+  const byD={};cl.forEach(r=>{(byD[r.dept||'—']=byD[r.dept||'—']||[]).push(r);});
+  put('k-dept-tbody',Object.entries(byD).map(([k,v])=>({k,n:v.length,avg:kAvg(v.map(r=>r.tth)),w:v.filter(r=>r.tth<=r.sla).length})).sort((a,b)=>b.avg-a.avg).map(x=>'<tr><td class="tdp">'+esc(x.k)+'</td><td class="num">'+x.n+'</td><td class="num" style="font-weight:700">'+x.avg+'</td><td class="num">'+x.w+' of '+x.n+'</td></tr>').join('')||none(4,'No closed roles for this filter.'));
+  put('k-pos-tbody',[...cl].sort((a,b)=>b.tth-a.tth).map(r=>'<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+esc(r.dept)+'</td><td>'+esc(r.recruiter)+'</td><td>'+kFmt(r.openDate)+'</td><td>'+kFmt(r.closedDate)+'</td><td class="num" style="font-weight:700">'+r.tth+'</td><td class="num">'+diff(r.tth-r.sla)+'</td></tr>').join('')||none(7,'No closed roles for this filter.'));
+  txt('k-pos-sum',cl.length?cl.length+' roles · avg '+avgH+' days':'No closed roles');
+
+  /* Team view: open roles */
+  put('k-open-tbody',op.map(r=>'<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+esc(r.dept)+'</td><td>'+esc(r.recruiter)+'</td><td>'+esc(r.hm)+'</td><td>'+kFmt(r.openDate)+'</td><td class="num" style="font-weight:700">'+r.od+'</td><td class="num">'+r.sla+'</td><td class="num">'+diff(r.od-r.sla)+'</td></tr>').join('')||none(8,'No open roles for this filter.'));
+
+  /* Team view: delays */
+  const byH={};dl.forEach(r=>{const k=r.hm||'—',h=byH[k]=byH[k]||{k,n:0,f:0,d:0,a:0};h.n++;h.f+=r.c.includes('Feedback delay');h.d+=r.c.includes('Direction change');h.a+=r.c.includes('Approval or budget');});
+  put('k-hm-tbody',Object.values(byH).sort((a,b)=>b.n-a.n).map(h=>'<tr><td class="tdp">'+esc(h.k)+'</td><td class="num" style="font-weight:700">'+h.n+'</td><td class="num">'+(h.f||'—')+'</td><td class="num">'+(h.d||'—')+'</td><td class="num">'+(h.a||'—')+'</td></tr>').join('')||none(5,'No delays logged for this filter.'));
+  put('k-delay-tbody',[...dl].sort((a,b)=>Math.max(b.sheetDays,b.slackDays)-Math.max(a.sheetDays,a.slackDays)).map(r=>'<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+esc(r.hm)+'</td><td>'+kStat(r)+'</td><td>'+r.c.join(', ')+'</td><td class="num" style="font-weight:700">'+(r.sheetDays||'—')+'</td><td class="num" style="font-weight:700">'+(r.slackDays||'—')+'</td></tr>').join('')||none(6,'No delays logged for this filter.'));
+  txt('k-delay-sum',dl.length?dl.length+' roles':'No delays logged');
+
   /* Slack review ledger (bottleneck roles) */
   const posSet=new Set(d.map(r=>r.pos.trim().toLowerCase()));
   const rev=[];(typeof BN_DATA!=='undefined'?BN_DATA:[]).forEach(b=>{if(!posSet.has(String(b.role).trim().toLowerCase()))return;(b.details||[]).forEach(x=>{if(/not in the average/i.test(x.out||''))return;rev.push({...x,role:b.role});});});
-  const revDone=rev.filter(x=>!x.open).map(x=>+x.days);
-  document.getElementById('k-hm-tiles').innerHTML=
-    kTile('rd','Roles with a delay logged',dl.length,'of '+d.length+' roles in view','warn')+
-    kTile('am','Delay days logged',dl.reduce((s,r)=>s+r.dd,0),dl.filter(r=>r.dd>0).length+' roles with days')+
-    kTile('am','Feedback delays',fb.length,fb.reduce((s,r)=>s+r.dd,0)+' delay days')+
-    kTile('pu','Direction changes',dc.length,'roles · at least '+dirN+' changes')+
-    kTile('bl','Slack feedback wait',revDone.length?kAvg1(revDone):null,'avg days · '+revDone.length+' requests · '+rev.filter(x=>x.open).length+' still waiting');
-  const cats=[...RCATS.map(x=>x[0]),'Other','Not stated'].map(c=>{const rs=has(c);return{c,n:rs.length,dd:rs.reduce((s,r)=>s+r.dd,0),wd:rs.filter(r=>r.dd>0).length};}).filter(x=>x.n);
-  document.getElementById('k-reason-tbody').innerHTML=cats.map(x=>'<tr><td class="tdp">'+x.c+'</td><td class="num" style="font-weight:700">'+x.n+'</td><td class="num">'+x.dd+'</td><td class="num">'+(x.wd?Math.round(x.dd/x.wd):'—')+'</td></tr>').join('')||'<tr><td colspan="4" style="text-align:center;padding:18px">No delays logged for this filter.</td></tr>';
-  mk('cKReason',{type:'bar',data:{labels:cats.map(x=>x.c),datasets:[{label:'Roles',data:cats.map(x=>x.n),backgroundColor:['#f87171','#a78bfa','#fbbf24','#60a5fa','#2dd4bf','#9ca3af','#6b7280','#475569'],borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' roles · '+cats[c.dataIndex].dd+' delay days logged'}}},scales:{x:{grid:GG.grid,ticks:{...GG.ticks,precision:0}},y:{grid:{display:false},ticks:GG.ticks}}}});
-  const byH={};dl.forEach(r=>{const k=r.hm||'—';const h=byH[k]=byH[k]||{k,n:0,fb:0,dc:0,ap:0,dd:0};h.n++;h.dd+=r.dd;if(r.cats.includes('Feedback delay'))h.fb++;if(r.cats.includes('Direction change'))h.dc+=kDirN(r);if(r.cats.includes('Approval / budget wait'))h.ap++;});
-  document.getElementById('k-hm-tbody').innerHTML=Object.values(byH).sort((a,b)=>b.n-a.n||b.dd-a.dd).map(h=>'<tr><td class="tdp">'+esc(h.k)+'</td><td class="num" style="font-weight:700">'+h.n+'</td><td class="num">'+(h.fb||'—')+'</td><td class="num">'+(h.dc||'—')+'</td><td class="num">'+(h.ap||'—')+'</td><td class="num">'+(h.dd||'—')+'</td></tr>').join('')||'<tr><td colspan="6" style="text-align:center;padding:18px">No delays logged for this filter.</td></tr>';
   const byR={};rev.forEach(x=>{const k=x.who||'—';const v=byR[k]=byR[k]||{k,done:[],open:0,max:0,maxOpen:false};if(x.open)v.open++;else v.done.push(+x.days);if(+x.days>v.max){v.max=+x.days;v.maxOpen=!!x.open;}});
   document.getElementById('k-rev-tbody').innerHTML=Object.values(byR).sort((a,b)=>(b.done.length+b.open)-(a.done.length+a.open)).map(v=>{const av=v.done.length?+kAvg1(v.done):null,cls=av===null?'':av>7?'dr':av>3?'da':'dg';const over=v.done.filter(x=>x>3).length+v.open;return '<tr><td class="tdp">'+esc(v.k)+'</td><td class="num">'+(v.done.length+v.open)+'</td><td class="num">'+(av===null?'—':'<span class="dc '+cls+'">'+av+'</span>')+'</td><td class="num">'+over+'</td><td class="num">'+(v.open||'—')+'</td><td class="num">'+v.max.toFixed(1)+(v.maxOpen?' open':'')+'</td></tr>';}).join('')||'<tr><td colspan="6" style="text-align:center;padding:18px">No Slack review requests for these roles.</td></tr>';
   document.getElementById('k-rev-src').textContent='Days from the TA team sharing candidates in Slack to the first feedback, for the bottleneck roles, from the live funnel script (needs your access key). Offer approvals are left out of the average.';
-  document.getElementById('k-delay-tbody').innerHTML=[...dl].sort((a,b)=>b.dd-a.dd).map(r=>'<tr><td class="tdp">'+esc(r.pos)+'</td><td>'+esc(r.dept)+'</td><td>'+esc(r.hm)+'</td><td>'+kStat(r)+'</td><td class="num" style="font-weight:700">'+(r.dd||'—')+'</td><td>'+r.cats.join(' · ')+'</td></tr>').join('')||'<tr><td colspan="6" style="text-align:center;padding:18px">No delays logged for this filter.</td></tr>';
-  document.getElementById('k-delay-sum').textContent=dl.length?(dl.length+' roles · '+dl.reduce((s,r)=>s+r.dd,0)+' delay days'):'No delays logged';
-  const allN=gd().length,logged=gd().filter(r=>kCats(r).length).length;
-  document.getElementById('k-hm-miss').innerHTML='<b>Missing data.</b> The TA sheet has a delay or reason for '+logged+' of '+allN+' roles, so these counts are a floor. The number of direction changes is written for only one role (4 changes); the rest count as 1. Slack wait times cover the 4 bottleneck roles only. The Slack check below adds counts for 17 roles; the TA Master columns AJ to AL (Feedback delays, Direction changes, Approval delays) take over once they are filled.';
-
-  renderCauses(d);
-  try{setTimeout(kjFill,0);}catch(e){}
-  renderProbation();
+  const mis=SLACK_MISMATCH.map(m=>({m,r:d.find(r=>kSlackFor(r,[{k:m[0]}]))})).filter(x=>x.r);
+  put('k-mm-tbody',mis.map(x=>'<tr><td class="tdp">'+esc(x.r.pos)+'</td><td>'+esc(x.m[1])+'</td><td>'+esc(x.m[2])+'</td></tr>').join('')||none(3,'No differences for this filter.'));
+  txt('k-mm-sum',mis.length+' roles');
 }
-
-/* 4. Probation outcomes */
-let KYEAR='2026';
-function renderProbation(){
-  if(!document.getElementById('kCo'))return;
-  const a=PROB_AGG[KYEAR+'|'+document.getElementById('kCo').value]||{n:0,done:0,not:0,res:0,ter:0,oth:0,soon:0,in:0,unk:0};
-  const dec=a.done+a.not;
-  document.getElementById('k-prob-tiles').innerHTML=
-    kTile('bl','Hires onboarded',a.n,'full-time hires')+
-    kTile('gn','Completed probation',a.done,'passed their probation date','ok')+
-    kTile('rd','Did not complete',a.not,a.res+' resigned · '+a.ter+' let go'+(a.oth?' · '+a.oth+' other':''),'warn')+
-    kTile('am','Still in probation',a.in,'probation not finished yet')+
-    (a.unk?kTile('pu','Probation length unknown',a.unk,'location not covered by the rule'):'')+
-    kTile('tl','Completion rate',dec?Math.round(a.done/dec*100)+'%':'—',a.done+' of '+dec+' with a result');
-  mk('cKProb',{type:'bar',data:{labels:['Completed','Did not complete','In probation'],datasets:[{data:[a.done,a.not,a.in],backgroundColor:['#4ade9a','#f87171','#fbbf24'],borderRadius:5,borderSkipped:false}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:GG.grid,ticks:{...GG.ticks,precision:0}},y:{grid:{display:false},ticks:GG.ticks}}}});
-  document.getElementById('k-prob-miss').innerHTML='<b>Method.</b> Totals from the Workforce Report, as of 23 Dec 2026. Only full-time hires count; part-time, hourly, agency, fractional, advisor and intern hires have no probation. Probation follows work location: Cairo 3 months; Dubai, Saudi and full-time remote 6 months. A hire who left before their probation date counts as not completed. This public page shows totals only, not who left.';
-}
-document.getElementById('kYear').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;KYEAR=b.dataset.y;document.querySelectorAll('#kYear button').forEach(x=>x.classList.toggle('on',x===b));renderProbation();});
+document.getElementById('kYear').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;KYEAR=b.dataset.y;document.querySelectorAll('#kYear button').forEach(x=>x.classList.toggle('on',x===b));renderKPI();});
+document.getElementById('kView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.getElementById('k-lead').hidden=b.dataset.v!=='lead';document.getElementById('k-team').hidden=b.dataset.v!=='team';document.querySelectorAll('#kView button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});});
 
 /* ══ THEME (dark / light) ══ */
 function applyTheme(mode){
