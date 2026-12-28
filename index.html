@@ -615,6 +615,77 @@ body.pdf-mode .tip{display:none!important}
 .tbl.rszk th{position:relative}
 .tbl.rszk.fixed{table-layout:fixed}
 body.light .th-rz::after{background:rgba(15,23,42,.15)}
+
+/* ═══ Card alignment (28 Dec) ═══
+   Tiles sit on one shared grid: rows are always full, titles keep two lines of room,
+   so every number and every note in a row starts at the same height. */
+.mc-lbl{min-height:32px;line-height:16px;margin-bottom:8px}
+.mc-sub{margin-top:8px;padding-top:0;line-height:1.4}
+.mc::before{top:24px}
+/* amber tiles shared the class name of the Ask chat bubbles (.am) and came out 12% narrower */
+.mc.am{max-width:none;border-radius:18px;font-size:inherit;line-height:inherit;white-space:normal;word-break:normal}
+.mc-ic{top:13px;right:13px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2>*,.g3>*,.kpi-g2>*,.page div[style*="display:grid"]>*{min-width:0}
+#page-monday .tbl th,#page-monday .tbl td{white-space:normal}
+/* a chart next to a taller table fills its card */
+.g2>.card,.g3>.card,.kpi-g2>.card,#page-monday>div>.card{display:flex;flex-direction:column}
+.g2>.card>.cw,.g3>.card>.cw,.kpi-g2>.card>.cw,#page-monday>div>.card>.cw{flex:1 0 auto}
+/* role type cards */
+.type-cards>div{gap:16px}
+.tc{padding:20px}
+.tc-top,.tc-nums{display:flex;justify-content:space-between;align-items:flex-end;column-gap:12px}
+.tc-top{margin-bottom:10px;white-space:nowrap}
+.tc-top .tc-lbl{margin-bottom:0}
+.tc-nums>div:last-child{text-align:right}
+.tc-nums .tc-val,.tc>.tc-val{line-height:1.2}
+/* recruiter cards: the three figures line up along the bottom */
+.rc{display:flex;flex-direction:column}
+.rc .rn{padding-right:4px}
+.rc .rstats{margin-top:auto}
+@media(min-width:821px){
+  /* Monday Review: the table row shares the centre line of the chart rows below it */
+  #page-monday>div[style*="grid-template-columns:1.3fr"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  /* six tiles: 3 + 3 */
+  .kpi-tiles:has(>.mc:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(min-width:821px) and (max-width:1399px){
+  /* five tiles on smaller screens: 3 + 2, both rows full */
+  .kpi-tiles:has(>.mc:nth-child(5):last-child),#mon-metrics{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .kpi-tiles:has(>.mc:nth-child(5):last-child)>.mc,#mon-metrics>.mc{grid-column:span 2}
+  .kpi-tiles:has(>.mc:nth-child(5):last-child)>.mc:nth-child(n+4),#mon-metrics>.mc:nth-child(n+4){grid-column:span 3}
+}
+/* Top Level: all seven tiles in one row. The icon moves beside the number so titles get the full width;
+   titles take the slack and notes keep a fixed height, so the numbers line up whatever the date filter says. */
+@media(min-width:1120px){
+  .metrics{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .metrics>.mc{padding:16px!important}
+  .metrics .mc-lbl{flex:1 0 auto;text-wrap:balance;padding-left:14px;padding-right:0}
+  .metrics .mc-val{font-size:30px;line-height:30px}
+  .metrics .mc-sub{height:32px;line-height:16px}
+  .metrics>.mc::before{top:20px;left:16px}
+  .metrics .mc-ic{top:auto;right:14px;bottom:57px;width:28px;height:28px}
+}
+@media(min-width:1120px) and (max-width:1365px){
+  .metrics .mc-sub{height:48px}
+  .metrics .mc-ic{bottom:73px}
+}
+@media(min-width:1120px) and (max-width:1259px){
+  .metrics>.mc{padding:16px 12px!important}
+  .metrics>.mc::before{left:12px}
+  .metrics .mc-lbl{min-height:48px}
+  .metrics .mc-ic{right:10px;bottom:75px;width:24px;height:24px}
+  .metrics .mc-val{font-size:26px}
+}
+/* tablets: 4 + 3, both rows full */
+@media(min-width:821px) and (max-width:1119px){
+  .metrics{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .metrics>.mc{grid-column:span 3}
+  .metrics>.mc:nth-child(n+5){grid-column:span 4}
+}
+@media(min-width:1101px){.g2,.kpi-g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:821px) and (max-width:1119px){.metrics .mc-lbl{min-height:48px}}
+@media(max-width:820px){.mc::before{top:20px}.mc-ic{top:9px;right:10px}.type-cards>div{gap:12px}.tc{padding:16px}}
 </style>
 </head>
 <body>
@@ -1432,19 +1503,19 @@ function renderOverview(){
       return inRange(r.openDate,dr.from,dr.to);
     }).length;
     return`<div>
-      <div class="tc" style="margin-bottom:8px">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+      <div class="tc">
+        <div class="tc-top">
           <div class="tc-lbl">${t}</div>
           <div style="font-size:10px;color:#4b5563;font-weight:500">Total opened</div>
         </div>
-        <div style="display:flex;align-items:flex-end;justify-content:space-between">
+        <div class="tc-nums">
           <div>
             <div style="font-size:10px;color:#93c5fd;margin-bottom:2px">Active now</div>
             <div class="tc-val">${activeCount}</div>
           </div>
-          <div style="text-align:right">
+          <div>
             <div style="font-size:10px;color:#6b7280;margin-bottom:2px">In period</div>
-            <div style="font-size:26px;font-weight:700;color:#9ca3af">${totalOpened}</div>
+            <div class="tc-val" style="color:#9ca3af">${totalOpened}</div>
           </div>
         </div>
       </div>
