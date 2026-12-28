@@ -706,17 +706,8 @@ body.light .khb>div{background:rgba(15,23,42,.06)}body.light .khb>div>u{backgrou
 .kb-r{background:linear-gradient(90deg,#f8717199,#f87171)}.kb-a{background:linear-gradient(90deg,#fbbf2499,#fbbf24)}.kb-g{background:linear-gradient(90deg,#4ade9a99,#4ade9a)}
 .kb-p{background:linear-gradient(90deg,#a78bfa99,#a78bfa)}.kb-b{background:linear-gradient(90deg,#60a5fa99,#60a5fa)}.kb-s{background:linear-gradient(90deg,#94a3b899,#94a3b8)}
 .kkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#9aa4b2;margin-top:14px}
-.kkey span{display:inline-flex;align-items:center;gap:6px}.kkey i{height:0;width:16px;border-top:2px dashed #fbbf24}.kkey u{width:2px;height:13px;background:#e8eaf0}
+.kkey span{display:inline-flex;align-items:center;gap:6px}.kkey u{width:2px;height:13px;background:#e8eaf0}
 body.light .kkey{color:#64748b}body.light .kkey u{background:#0f172a}
-.kmo{position:relative;height:210px;display:flex;gap:6px;align-items:flex-end;border-bottom:1px solid rgba(255,255,255,.12)}
-.kmo>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.kmo b{position:relative;z-index:1;align-self:center;padding:0 3px;border-radius:4px;background:#0e131f;font-size:12px;line-height:16px;font-weight:600;color:#e2e8f0;margin-bottom:3px;font-variant-numeric:tabular-nums}
-.kmo>div>i{display:block;border-radius:7px 7px 0 0;margin:0 auto;width:100%;max-width:38px}
-.kmo .kb-r{background:linear-gradient(0deg,#f8717199,#f87171)}.kmo .kb-g{background:linear-gradient(0deg,#4ade9a99,#4ade9a)}
-.kmo>u{position:absolute;left:0;right:0;height:0;border-top:2px dashed #fbbf24;display:block}
-.kmx{display:flex;gap:6px;margin-top:6px;font-size:11.5px;color:#9aa4b2;text-align:center}
-.kmx>div{flex:1 1 0;min-width:0;line-height:1.35}
-body.light .kmo{border-color:rgba(15,23,42,.15)}body.light .kmo b{color:#0f172a;background:#fff}body.light .kmx{color:#64748b}
 .kst{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px;margin:4px 0 16px}
 .kst i{display:block;height:100%}
 .kpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -729,9 +720,10 @@ body.light .kpg b,body.light .kbig{color:#0f172a}body.light .kpg span,body.light
 .khow{padding:0 22px 20px;display:grid;gap:10px;font-size:13px;line-height:1.5;color:#cbd5e1}
 .khow b{color:#f1f5f9}body.light .khow{color:#475569}body.light .khow b{color:#0f172a}
 .kempty{font-size:13px;color:#9aa4b2;padding:24px 0}
+#k-lead>.card{margin-bottom:16px}
 #k-team .tdp{max-width:none}
 #k-team .kpi-sec:first-child{margin-top:0!important}
-@media(max-width:820px){#k-lead .kpi-g2{grid-template-columns:minmax(0,1fr)!important}#kYear{max-width:100%}.kvbar .kvsw{width:100%}.kvsw button{flex:1}.khb{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}.kmo b{font-size:11px}
+@media(max-width:820px){#k-lead .kpi-g2{grid-template-columns:minmax(0,1fr)!important}#kYear{max-width:100%}.kvbar .kvsw{width:100%}.kvsw button{flex:1}.khb{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}
  #k-team .kpi-tbl .tbl{min-width:520px}.khow{padding:0 16px 16px}}
 </style>
 </head>
@@ -849,10 +841,7 @@ body.light .kpg b,body.light .kbig{color:#0f172a}body.light .kpg span,body.light
 
         <div id="k-lead">
           <div class="kpi-tiles" id="k-tiles"></div>
-          <div class="kpi-g2">
-            <div class="card"><h3>Days to hire, by month closed</h3><div id="k-months"></div></div>
-            <div class="card"><h3>Open roles, longest first</h3><div id="k-longest"></div></div>
-          </div>
+          <div class="card"><h3>Open roles, longest first</h3><div id="k-longest"></div></div>
           <div class="kpi-g2">
             <div class="card"><div class="kctop"><h3>Quality of hire: probation</h3><div class="seg" id="kYear"><button type="button" data-y="2026" class="on">2026 hires</button><button type="button" data-y="2025">2025 hires</button><button type="button" data-y="All">Both</button></div></div><div id="k-prob"></div></div>
             <div class="card"><h3>What holds roles up</h3><div id="k-causes"></div></div>
@@ -1884,12 +1873,6 @@ function renderKPI(){
     tile('pu','Filled on time',pct(within,cl.length),within+' of '+cl.length+' closed role'+(cl.length===1?'':'s')+' within SLA','','check'));
   const t0=kToday(),zero=op.filter(r=>r.od===0&&!(kDate(r.openDate)&&t0-kDate(r.openDate)<KDAY)).length;
   txt('k-zero',zero?' The sheet shows 0 days for '+zero+' open role'+(zero>1?'s':'')+', so the real average is higher.':'');
-
-  /* Days to hire by month closed, last 12 months with a close */
-  const by={};cl.forEach(r=>{const x=kDate(r.closedDate);if(x){const k=x.getFullYear()*12+x.getMonth();(by[k]=by[k]||[]).push(r.tth);}});
-  const ms=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(-12).map(k=>({l:new Date(Math.floor(k/12),k%12,1).toLocaleDateString('en-GB',{month:'short'}),n:by[k].length,v:kAvg(by[k])}));
-  const mm=Math.max(K_TARGET,...ms.map(m=>m.v))*1.14;
-  put('k-months',ms.length?'<div class="kmo">'+ms.map(m=>'<div title="'+m.l+': '+m.v+' days, '+m.n+' closed"><b>'+m.v+'</b><i class="kb-'+(m.v>K_TARGET?'r':'g')+'" style="height:'+m.v/mm*100+'%"></i></div>').join('')+'<u style="bottom:'+K_TARGET/mm*100+'%"></u></div><div class="kmx">'+ms.map(m=>'<div>'+m.l+'<br>'+m.n+'</div>').join('')+'</div><div class="kkey"><span><i></i>'+K_TARGET+'-day target</span><span>Second line: roles closed that month</span></div>':'<div class="kempty">No closed roles for this filter.</div>');
 
   const top=op.slice(0,8),om=Math.max(1,...top.map(r=>Math.max(r.od,r.sla)));
   put('k-longest',top.length?'<div class="khb">'+top.map(r=>bar(r.pos,r.od,om,r.od>r.sla?(r.od-r.sla>30?'r':'a'):'g',r.sla)).join('')+'</div><div class="kkey"><span><u></u>SLA in days</span>'+(op.length>8?'<span>'+(op.length-8)+' more in the team view</span>':'')+'</div>':'<div class="kempty">No open roles for this filter.</div>');
